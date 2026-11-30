@@ -3,6 +3,15 @@
   "updatedAt": "2026-11-30",
   "releases": [
     {
+      "version": "0.9.43",
+      "date": "2026-11-30",
+      "title": "NEXUS dar ekran uyumluluğu",
+      "details": [
+        "Tek sanal kasa başlığı geri getirildi, NEXUS markası ve animasyonlar korundu.",
+        "Dar ekranlarda kâr ve zarar metni esnek yerleşime alındı. Test ve yayın sonucu henüz doğrulanmadı."
+      ]
+    },
+    {
       "version": "0.9.42",
       "date": "2026-11-30",
       "title": "NEXUS animasyonlu terminal arayüzü",
