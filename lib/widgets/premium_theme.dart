@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 
 /// Single-wallet app styling; does not import local portfolios or bots.
 abstract final class PremiumColors {
-  static const background = Color(0xFF07110F);
-  static const panel = Color(0xFF111F1C);
-  static const panelRaised = Color(0xFF172623);
+  static const background = Color(0xFF090F12);
+  static const panel = Color(0xFF141D21);
+  static const panelRaised = Color(0xFF1C282C);
   static const emerald = Color(0xFF44E5AB);
   static const emeraldDim = Color(0xFF13392E);
   static const gold = Color(0xFFE9C47A);
   static const goldDim = Color(0xFF3B3120);
   static const danger = Color(0xFFFF796F);
-  static const muted = Color(0xFF99ABA5);
-  static const border = Color(0xFF29433A);
+  static const muted = Color(0xFFA8B8BD);
+  static const border = Color(0xFF304047);
 }
 
 class PremiumSurface extends StatelessWidget {
@@ -21,7 +21,7 @@ class PremiumSurface extends StatelessWidget {
     this.padding = const EdgeInsets.all(16),
     this.gradient,
     this.borderColor,
-    this.radius = 22,
+    this.radius = 16,
   });
 
   final Widget child;
@@ -40,8 +40,8 @@ class PremiumSurface extends StatelessWidget {
       border: Border.all(
         color: borderColor ?? PremiumColors.border.withValues(alpha: .85)),
       boxShadow: const [BoxShadow(
-        color: Color(0x26000000), blurRadius: 22,
-        offset: Offset(0, 12))],
+        color: Color(0x26000000), blurRadius: 12,
+        offset: Offset(0, 5))],
     ),
     child: child,
   );
