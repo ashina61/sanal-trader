@@ -128,7 +128,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         const SizedBox(height: 9),
         PremiumSurface(child: ExpansionTile(
           tilePadding: EdgeInsets.zero,
-          initiallyExpanded: false,
+          initiallyExpanded: (s?.holdings.isNotEmpty ?? false) ||
+              (s?.shorts.isNotEmpty ?? false),
           leading: const Icon(Icons.layers_outlined,
               color: PremiumColors.gold, size: 18),
           title: Text('Açık pozisyonlar (${(s?.holdings.length ?? 0) + (s?.shorts.length ?? 0)})',
@@ -196,7 +197,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               const SizedBox(height: 3),
               Text('Akıllı cüzdan doğrulaması: '
                   '${smart['status'] == 'READY' ? 'Veri geldi' : 'Veri kaynağı yok / yetersiz'}',
-                  style: const TextStyle(fontSize: 10,
+                  style: const TextStyle(fontSize: 12,
                       color: PremiumColors.muted)),
             ],
           ),
@@ -211,7 +212,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               style: const TextStyle(
                   fontSize: 13, fontWeight: FontWeight.w800)),
           subtitle: const Text('Binance · 1dk / 15dk / saatlik',
-              style: TextStyle(fontSize: 10,
+              style: TextStyle(fontSize: 12,
                   color: PremiumColors.muted)),
           children: [
             if (candidates.isEmpty)
@@ -267,7 +268,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           subtitle: Text(
             '1s EMA · 15dk yön · 1dk RSI / ATR / hacim · '
             '${chartRadar.length} doğrulanmış okuma',
-            style: const TextStyle(fontSize: 10,
+            style: const TextStyle(fontSize: 12,
                 color: PremiumColors.muted)),
           children: [
             if (chartRadar.isEmpty)
@@ -287,7 +288,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         style: const TextStyle(fontSize: 12,
                             fontWeight: FontWeight.w800))),
                       Text(row['spotVerdict']?.toString() ?? '—',
-                          style: TextStyle(fontSize: 10,
+                          style: TextStyle(fontSize: 12,
                               color: row['spotVerdict'] == 'REJECTED'
                                   ? PremiumColors.danger
                                   : PremiumColors.gold)),
@@ -300,18 +301,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         style: const TextStyle(fontSize: 11)),
                     Text('Mum: ${row['pattern1m']}'
                          '${row['bullTrap'] == true ? ' · Sahte yukarı kırılım' : ''}',
-                        style: const TextStyle(fontSize: 10,
+                        style: const TextStyle(fontSize: 12,
                             color: PremiumColors.muted)),
                     Text('15dk destek: ${row['supportTry']} · '
                          'direnç: ${row['resistanceTry']}',
                         maxLines: 1, overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 10,
+                        style: const TextStyle(fontSize: 12,
                             color: PremiumColors.muted)),
                     if ((row['reasons'] is List) &&
                         (row['reasons'] as List).isNotEmpty)
                       Text((row['reasons'] as List).take(2).join(' · '),
                           maxLines: 2, overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 10,
+                          style: const TextStyle(fontSize: 12,
                               color: PremiumColors.muted)),
                   ],
                 )),
@@ -334,7 +335,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 'Bunlar kapanmış mumlardan çıkarılmış kurallı yorumlardır. '
                 'Yapay zekânın kârı öğrendiği veya getiri tahmini değildir. '
                 'Açık pozisyonların koruyucu satışları önceliklidir.',
-                style: TextStyle(fontSize: 10,
+                style: TextStyle(fontSize: 12,
                     color: PremiumColors.muted))),
           ],
         )),
@@ -349,7 +350,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           subtitle: Text(
               '${dex['observedSenders'] ?? 0} adres · ${dex['tradesChecked'] ?? 0} işlem · '
               '${dex['status'] ?? 'İlk tarama'}',
-              style: const TextStyle(fontSize: 10,
+              style: const TextStyle(fontSize: 12,
                   color: PremiumColors.muted)),
           children: [FreeDexRadarCard(snapshot: s)],
         )),
@@ -362,14 +363,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               style: TextStyle(fontSize: 13,
                   fontWeight: FontWeight.w800)),
           subtitle: Text('${smart['status'] ?? 'NOT_CONFIGURED'} · Harici veri gerekir',
-              style: const TextStyle(fontSize: 10,
+              style: const TextStyle(fontSize: 12,
                   color: PremiumColors.muted)),
           children: [SmartMoneyCard(snapshot: s)],
         )),
         const SizedBox(height: 8),
         const Text('DEX adres kümeleri alım sinyali değildir. '
             'Emir açma kararı tek kasa risk motorundadır.',
-            style: TextStyle(fontSize: 10,
+            style: TextStyle(fontSize: 12,
                 color: PremiumColors.muted)),
       ],
     );
@@ -496,7 +497,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       fontWeight: FontWeight.w800,
                       color: PremiumColors.gold)),
               const Text('Fiyat boşluğu veya emir kayması bu kaybı aşabilir.',
-                  style: TextStyle(fontSize: 10,
+                  style: TextStyle(fontSize: 12,
                       color: PremiumColors.muted)),
             ],
           ],
@@ -514,7 +515,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               style: TextStyle(fontSize: 13,
                   fontWeight: FontWeight.w800)),
           subtitle: const Text('Tek kasa · haber · sinyal öğrenme · API',
-              style: TextStyle(fontSize: 10,
+              style: TextStyle(fontSize: 12,
                   color: PremiumColors.muted)),
           children: [
             ServerRuntimeStatusCard(
@@ -541,8 +542,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         const PremiumSectionTitle(title: 'Net Performans'),
         const SizedBox(height: 8),
         PremiumSurface(
-          gradient: const LinearGradient(
-              colors: [Color(0xFF18372E), Color(0xFF111F1C)]),
+          gradient: LinearGradient(
+              colors: positive
+                ? const [Color(0xFF18372E), Color(0xFF111F1C)]
+                : const [Color(0xFF352323), Color(0xFF1E1919)]),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text('BAŞLANGIÇTAN BERİ NET SANAL SONUÇ',
@@ -597,6 +600,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           tilePadding: EdgeInsets.zero,
           leading: const Icon(Icons.show_chart,
               color: PremiumColors.gold, size: 18),
+          initiallyExpanded: true,
           title: const Text('Kasa eğrisi ve ayrıntılı hesap',
               style: TextStyle(fontSize: 13,
                   fontWeight: FontWeight.w800)),
@@ -610,7 +614,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         const SizedBox(height: 7),
         const Text('Sanal işlemler gerçek para kazancı değildir. '
             'Açık pozisyonlar için kapanış maliyeti tahminidir.',
-            style: TextStyle(fontSize: 10,
+            style: TextStyle(fontSize: 12,
                 color: PremiumColors.muted)),
       ],
     );
@@ -619,7 +623,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Widget _stat(String label, String value) => Column(
     crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(label, style: const TextStyle(
-        color: PremiumColors.muted, fontSize: 10)),
+        color: PremiumColors.muted, fontSize: 12)),
       const SizedBox(height: 4),
       Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
         style: const TextStyle(
@@ -629,6 +633,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    final wide = MediaQuery.sizeOf(context).width >= 900 &&
+        MediaQuery.sizeOf(context).height >= 480;
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 54,
@@ -649,14 +655,27 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               : const Icon(Icons.refresh)),
         ],
       ),
-      body: DecoratedBox(
+      body: Row(children: [
+        if (wide) NavigationRail(
+          selectedIndex: _tab,
+          onDestinationSelected: (next) => setState(() => _tab = next),
+          extended: MediaQuery.sizeOf(context).width >= 1200,
+          destinations: const [
+            NavigationRailDestination(icon: Icon(Icons.account_balance_wallet_outlined), label: Text('Kasa')),
+            NavigationRailDestination(icon: Icon(Icons.radar_outlined), label: Text('Radar')),
+            NavigationRailDestination(icon: Icon(Icons.smart_toy_outlined), label: Text('Bot')),
+            NavigationRailDestination(icon: Icon(Icons.query_stats_outlined), label: Text('Kâr')),
+          ],
+        ),
+        if (wide) const VerticalDivider(width: 1),
+        Expanded(child: DecoratedBox(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft, end: Alignment.bottomRight,
             colors: [Color(0xFF0B1A16), PremiumColors.background,
               Color(0xFF0B1113)])),
         child: Center(child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 840),
+          constraints: const BoxConstraints(maxWidth: 1040),
           child: RefreshIndicator(
             onRefresh: _refresh,
             child: switch (_tab) {
@@ -667,8 +686,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             },
           ),
         )),
-      ),
-      bottomNavigationBar: NavigationBar(
+      )),
+      ]),
+      bottomNavigationBar: wide ? null : NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (next) => setState(() => _tab = next),
         height: 60,
