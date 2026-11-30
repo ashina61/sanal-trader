@@ -1,3 +1,8 @@
+## 2026-11-30 — v0.9.43 NEXUS dar ekran uyumluluğu
+
+- Tek sanal kasa başlığı geri getirildi, NEXUS markası ve animasyonlar korundu.
+- Dar ekranlarda kâr ve zarar metni esnek yerleşime alındı. Test ve yayın sonucu henüz doğrulanmadı.
+
 ## 2026-11-30 — v0.9.42 NEXUS animasyonlu terminal arayüzü
 
 - Gece mavisi ve mor portföy teması, geniş ekran navigasyonu ve okunabilir kasa metrikleri.
