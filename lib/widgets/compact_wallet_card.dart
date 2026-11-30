@@ -1,3 +1,4 @@
+import 'dart:ui' show FontFeature;
 import 'package:flutter/material.dart';
 
 import '../services/server_paper_repository.dart';
@@ -47,8 +48,8 @@ class CompactWalletCard extends StatelessWidget {
               size: 14, color: healthy
                   ? PremiumColors.emerald : PremiumColors.gold),
           const SizedBox(width: 4),
-          Text(healthy ? 'Güncel' : 'Kontrol gerekli',
-              style: const TextStyle(fontSize: 10,
+          Text(healthy ? 'Güncel' : 'Kontrol',
+              style: const TextStyle(fontSize: 12,
                   color: PremiumColors.muted)),
           IconButton(tooltip: 'Kasa verisini yenile',
             visualDensity: VisualDensity.compact,
@@ -57,7 +58,7 @@ class CompactWalletCard extends StatelessWidget {
         ]),
         const SizedBox(height: 2),
         Text(net == null ? '—' : formatTry(net),
-            style: const TextStyle(fontSize: 31,
+            style: const TextStyle(fontSize: 36, fontFeatures: [FontFeature.tabularFigures()],
                 fontWeight: FontWeight.w900, height: 1.15)),
         const SizedBox(height: 3),
         Row(children: [
@@ -69,16 +70,17 @@ class CompactWalletCard extends StatelessWidget {
           const SizedBox(width: 7),
           const Flexible(child: Text('başlangıçtan beri · net tahmini',
               maxLines: 1, overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: PremiumColors.muted, fontSize: 10))),
+              style: TextStyle(color: PremiumColors.muted, fontSize: 12))),
         ]),
         const SizedBox(height: 12),
         LayoutBuilder(builder: (context, size) {
-          final wide = size.maxWidth > 300;
-          final width = (size.maxWidth - (wide ? 16 : 8)) / (wide ? 3 : 2);
+          final columns = size.maxWidth >= 520 ? 4 : 2;
+          final width = (size.maxWidth - 8 * (columns - 1)) / columns;
           final items = [
             ('Nakit', s == null ? '—' : formatTry(s.cashTry)),
             ('Pozisyon', '$open'),
             ('İşlem', s == null ? '—' : '${s.trades.length}'),
+            ('Getiri', s == null || s.startingTry <= 0 ? '—' : '${((pnl ?? 0) / s.startingTry * 100).toStringAsFixed(2)}%'),
           ];
           return Wrap(spacing: 8, runSpacing: 8, children: [
             for (final metric in items)
@@ -91,7 +93,7 @@ class CompactWalletCard extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(metric.$1, style: const TextStyle(
-                        color: PremiumColors.muted, fontSize: 10)),
+                        color: PremiumColors.muted, fontSize: 12)),
                     const SizedBox(height: 2),
                     Text(metric.$2, maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -105,7 +107,7 @@ class CompactWalletCard extends StatelessWidget {
           Expanded(child: Text(error ?? updated, maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                  color: PremiumColors.muted, fontSize: 10))),
+                  color: PremiumColors.muted, fontSize: 12))),
           TextButton.icon(
               onPressed: onTrades,
               icon: const Icon(Icons.receipt_long_outlined, size: 15),
