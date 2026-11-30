@@ -35,14 +35,14 @@ class CompactWalletCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       gradient: const LinearGradient(
           begin: Alignment.topLeft, end: Alignment.bottomRight,
-          colors: [Color(0xFF182C50), Color(0xFF0B1225)]),
-      borderColor: const Color(0xFF385B91),
+          colors: [Color(0xFF251744), Color(0xFF080B19)]),
+      borderColor: const Color(0xFF6954A0),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           const Icon(Icons.account_balance_wallet_outlined,
               color: PremiumColors.gold, size: 18),
           const SizedBox(width: 6),
-          const Expanded(child: Text('PORTFÖY / PAPER', style: TextStyle(
+          const Expanded(child: Text('NEXUS / PAPER TERMINAL', style: TextStyle(
               fontSize: 11, fontWeight: FontWeight.w800,
               color: PremiumColors.gold, letterSpacing: .5))),
           Icon(healthy ? Icons.check_circle_outline : Icons.schedule,
@@ -77,7 +77,7 @@ class CompactWalletCard extends StatelessWidget {
               style: TextStyle(color: PremiumColors.muted, fontSize: 12))),
         ]),
         ])), const SizedBox(width: 12),
-        Semantics(label: healthy ? 'Veri güncel' : 'Veri kontrolü gerekli', child: SizedBox(width: 72, height: 72, child: CustomPaint(painter: _SignalDial(healthy)))),
+        Semantics(label: healthy ? 'Veri güncel' : 'Veri kontrolü gerekli', child: SizedBox(width: 86, height: 86, child: CustomPaint(painter: _SignalDial(healthy)))),
         ]),
         const SizedBox(height: 16),
         LayoutBuilder(builder: (context, size) {
@@ -95,7 +95,7 @@ class CompactWalletCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(
                     horizontal: 9, vertical: 8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF101C33),
+                  color: const Color(0xFF151329),
                   borderRadius: BorderRadius.circular(10)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -147,8 +147,17 @@ class _SignalDial extends CustomPainter {
     paint.strokeWidth = 2.5;
     paint.strokeCap = StrokeCap.round;
     canvas.drawArc(Rect.fromCircle(center: center, radius: radius - 7), -math.pi / 2, math.pi * 1.45, false, paint);
+    paint.strokeWidth = 1.4;
+    paint.color = const Color(0xFFB799FF);
+    canvas.drawArc(Rect.fromCircle(center: center, radius: radius * .72), .3, math.pi * 1.2, false, paint);
+    for (var i = 0; i < 6; i++) {
+      final a = i * math.pi / 3 - math.pi / 2;
+      final v = Offset(math.cos(a), math.sin(a));
+      canvas.drawLine(center + v * 9, center + v * (radius * .44), paint);
+    }
     paint.style = PaintingStyle.fill;
-    canvas.drawCircle(center, 4, paint);
+    paint.color = healthy ? PremiumColors.emerald : PremiumColors.gold;
+    canvas.drawCircle(center, 5, paint);
   }
   @override
   bool shouldRepaint(covariant _SignalDial oldDelegate) => oldDelegate.healthy != healthy;
