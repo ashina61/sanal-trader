@@ -1,4 +1,5 @@
 import 'dart:ui' show FontFeature;
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../services/server_paper_repository.dart';
@@ -34,14 +35,14 @@ class CompactWalletCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       gradient: const LinearGradient(
           begin: Alignment.topLeft, end: Alignment.bottomRight,
-          colors: [Color(0xFF16382E), Color(0xFF101F1B)]),
-      borderColor: const Color(0xFF376550),
+          colors: [Color(0xFF182C50), Color(0xFF0B1225)]),
+      borderColor: const Color(0xFF385B91),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           const Icon(Icons.account_balance_wallet_outlined,
               color: PremiumColors.gold, size: 18),
           const SizedBox(width: 6),
-          const Expanded(child: Text('TEK SANAL KASA', style: TextStyle(
+          const Expanded(child: Text('PORTFÖY / PAPER', style: TextStyle(
               fontSize: 11, fontWeight: FontWeight.w800,
               color: PremiumColors.gold, letterSpacing: .5))),
           Icon(healthy ? Icons.check_circle_outline : Icons.schedule,
@@ -57,9 +58,12 @@ class CompactWalletCard extends StatelessWidget {
             icon: const Icon(Icons.refresh, size: 19)),
         ]),
         const SizedBox(height: 2),
-        Text(net == null ? '—' : formatTry(net),
+        Row(children: [Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('NET VARLIK', style: TextStyle(color: PremiumColors.muted, fontSize: 11, letterSpacing: 2)),
+        const SizedBox(height: 6),
+        FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(net == null ? '—' : formatTry(net),
             style: const TextStyle(fontSize: 36, fontFeatures: [FontFeature.tabularFigures()],
-                fontWeight: FontWeight.w900, height: 1.15)),
+                fontWeight: FontWeight.w900, height: 1.15))),
         const SizedBox(height: 3),
         Row(children: [
           Text(pnl == null ? 'İlk değer bekleniyor' :
@@ -72,7 +76,10 @@ class CompactWalletCard extends StatelessWidget {
               maxLines: 1, overflow: TextOverflow.ellipsis,
               style: TextStyle(color: PremiumColors.muted, fontSize: 12))),
         ]),
-        const SizedBox(height: 12),
+        ])), const SizedBox(width: 12),
+        Semantics(label: healthy ? 'Veri güncel' : 'Veri kontrolü gerekli', child: SizedBox(width: 72, height: 72, child: CustomPaint(painter: _SignalDial(healthy)))),
+        ]),
+        const SizedBox(height: 16),
         LayoutBuilder(builder: (context, size) {
           final columns = size.maxWidth >= 520 ? 4 : 2;
           final width = (size.maxWidth - 8 * (columns - 1)) / columns;
@@ -88,7 +95,7 @@ class CompactWalletCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(
                     horizontal: 9, vertical: 8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF152A24),
+                  color: const Color(0xFF101C33),
                   borderRadius: BorderRadius.circular(10)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -117,4 +124,32 @@ class CompactWalletCard extends StatelessWidget {
       ]),
     );
   }
+}
+
+/// Status dial, not a market-price chart or a fabricated trading signal.
+class _SignalDial extends CustomPainter {
+  const _SignalDial(this.healthy);
+  final bool healthy;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final radius = size.shortestSide / 2 - 3;
+    final paint = Paint()..style = PaintingStyle.stroke..strokeWidth = 1..color = PremiumColors.border;
+    for (final scale in [1.0, .72, .44]) {
+      canvas.drawCircle(center, radius * scale, paint);
+    }
+    for (var i = 0; i < 24; i++) {
+      final a = i * math.pi / 12;
+      final v = Offset(math.cos(a), math.sin(a));
+      canvas.drawLine(center + v * (radius - 4), center + v * radius, paint);
+    }
+    paint.color = healthy ? PremiumColors.emerald : PremiumColors.gold;
+    paint.strokeWidth = 2.5;
+    paint.strokeCap = StrokeCap.round;
+    canvas.drawArc(Rect.fromCircle(center: center, radius: radius - 7), -math.pi / 2, math.pi * 1.45, false, paint);
+    paint.style = PaintingStyle.fill;
+    canvas.drawCircle(center, 4, paint);
+  }
+  @override
+  bool shouldRepaint(covariant _SignalDial oldDelegate) => oldDelegate.healthy != healthy;
 }
