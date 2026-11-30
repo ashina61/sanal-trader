@@ -77,7 +77,7 @@ class CompactWalletCard extends StatelessWidget {
               style: TextStyle(color: PremiumColors.muted, fontSize: 12))),
         ]),
         ])), const SizedBox(width: 12),
-        Semantics(label: healthy ? 'Veri güncel' : 'Veri kontrolü gerekli', child: SizedBox(width: 86, height: 86, child: CustomPaint(painter: _SignalDial(healthy)))),
+        Semantics(label: healthy ? 'Veri güncel' : 'Veri kontrolü gerekli', child: _AnimatedCore(healthy: healthy)),
         ]),
         const SizedBox(height: 16),
         LayoutBuilder(builder: (context, size) {
@@ -127,11 +127,50 @@ class CompactWalletCard extends StatelessWidget {
 }
 
 /// Status dial, not a market-price chart or a fabricated trading signal.
-class _SignalDial extends CustomPainter {
-  const _SignalDial(this.healthy);
+class _AnimatedCore extends StatefulWidget {
+  const _AnimatedCore({required this.healthy});
   final bool healthy;
   @override
+  State<_AnimatedCore> createState() => _AnimatedCoreState();
+}
+class _AnimatedCoreState extends State<_AnimatedCore> with SingleTickerProviderStateMixin {
+  late final AnimationController _orbit = AnimationController(vsync: this, duration: const Duration(seconds: 12));
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync();
+  }
+  @override
+  void didUpdateWidget(covariant _AnimatedCore oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _sync();
+  }
+  void _sync() {
+    if (widget.healthy && !MediaQuery.disableAnimationsOf(context) && TickerMode.of(context)) {
+      if (!_orbit.isAnimating) _orbit.repeat();
+    } else {
+      _orbit.stop();
+    }
+  }
+  @override
+  void dispose() {
+    _orbit.dispose();
+    super.dispose();
+  }
+  @override
+  Widget build(BuildContext context) => RepaintBoundary(child: SizedBox(
+    width: 86, height: 86,
+    child: CustomPaint(painter: _SignalDial(widget.healthy, _orbit)),
+  ));
+}
+
+class _SignalDial extends CustomPainter {
+  _SignalDial(this.healthy, this.orbit) : super(repaint: orbit);
+  final bool healthy;
+  final Animation<double> orbit;
+  @override
   void paint(Canvas canvas, Size size) {
+    final phase = orbit.value * 2 * math.pi;
     final center = size.center(Offset.zero);
     final radius = size.shortestSide / 2 - 3;
     final paint = Paint()..style = PaintingStyle.stroke..strokeWidth = 1..color = PremiumColors.border;
@@ -146,10 +185,10 @@ class _SignalDial extends CustomPainter {
     paint.color = healthy ? PremiumColors.emerald : PremiumColors.gold;
     paint.strokeWidth = 2.5;
     paint.strokeCap = StrokeCap.round;
-    canvas.drawArc(Rect.fromCircle(center: center, radius: radius - 7), -math.pi / 2, math.pi * 1.45, false, paint);
+    canvas.drawArc(Rect.fromCircle(center: center, radius: radius - 7), -math.pi / 2 + phase, math.pi * 1.45, false, paint);
     paint.strokeWidth = 1.4;
     paint.color = const Color(0xFFB799FF);
-    canvas.drawArc(Rect.fromCircle(center: center, radius: radius * .72), .3, math.pi * 1.2, false, paint);
+    canvas.drawArc(Rect.fromCircle(center: center, radius: radius * .72), .3 - phase, math.pi * 1.2, false, paint);
     for (var i = 0; i < 6; i++) {
       final a = i * math.pi / 3 - math.pi / 2;
       final v = Offset(math.cos(a), math.sin(a));
@@ -157,8 +196,17 @@ class _SignalDial extends CustomPainter {
     }
     paint.style = PaintingStyle.fill;
     paint.color = healthy ? PremiumColors.emerald : PremiumColors.gold;
+    if (healthy) {
+      final pulse = (1 + math.sin(phase * 4)) / 2;
+      paint.color = PremiumColors.emerald.withValues(alpha: .12 + .12 * pulse);
+      canvas.drawCircle(center, 8 + 5 * pulse, paint);
+      paint.color = PremiumColors.emerald;
+    }
     canvas.drawCircle(center, 5, paint);
+    paint.color = const Color(0xFF64DFFF);
+    final satellite = center + Offset(math.cos(phase), math.sin(phase)) * (radius - 7);
+    canvas.drawCircle(satellite, 2.5, paint);
   }
   @override
-  bool shouldRepaint(covariant _SignalDial oldDelegate) => oldDelegate.healthy != healthy;
+  bool shouldRepaint(covariant _SignalDial oldDelegate) => oldDelegate.healthy != healthy || oldDelegate.orbit != orbit;
 }
