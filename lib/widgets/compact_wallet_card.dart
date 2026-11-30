@@ -42,7 +42,7 @@ class CompactWalletCard extends StatelessWidget {
           const Icon(Icons.account_balance_wallet_outlined,
               color: PremiumColors.gold, size: 18),
           const SizedBox(width: 6),
-          const Expanded(child: Text('NEXUS / PAPER TERMINAL', style: TextStyle(
+          const Expanded(child: Text('TEK SANAL KASA', style: TextStyle(
               fontSize: 11, fontWeight: FontWeight.w800,
               color: PremiumColors.gold, letterSpacing: .5))),
           Icon(healthy ? Icons.check_circle_outline : Icons.schedule,
@@ -57,7 +57,8 @@ class CompactWalletCard extends StatelessWidget {
             onPressed: loading ? null : onRefresh,
             icon: const Icon(Icons.refresh, size: 19)),
         ]),
-        const SizedBox(height: 2),
+        const Text('NEXUS / PAPER TERMINAL', style: TextStyle(color: Color(0xFFB799FF), fontSize: 10, letterSpacing: 1.2)),
+        const SizedBox(height: 6),
         Row(children: [Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Text('NET VARLIK', style: TextStyle(color: PremiumColors.muted, fontSize: 11, letterSpacing: 2)),
         const SizedBox(height: 6),
@@ -66,11 +67,11 @@ class CompactWalletCard extends StatelessWidget {
                 fontWeight: FontWeight.w900, height: 1.15))),
         const SizedBox(height: 3),
         Row(children: [
-          Text(pnl == null ? 'İlk değer bekleniyor' :
+          Flexible(child: Text(pnl == null ? 'İlk değer bekleniyor' :
               '${pnl >= 0 ? '+' : ''}${formatTry(pnl)}',
               style: TextStyle(color: positive
                   ? PremiumColors.emerald : PremiumColors.danger,
-                  fontSize: 14, fontWeight: FontWeight.w800)),
+                  fontSize: 14, fontWeight: FontWeight.w800), maxLines: 1, overflow: TextOverflow.ellipsis)),
           const SizedBox(width: 7),
           const Flexible(child: Text('başlangıçtan beri · net tahmini',
               maxLines: 1, overflow: TextOverflow.ellipsis,
