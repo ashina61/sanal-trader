@@ -1,3 +1,9 @@
+## 2026-11-30 — v0.9.42 NEXUS animasyonlu terminal arayüzü
+
+- Gece mavisi ve mor portföy teması, geniş ekran navigasyonu ve okunabilir kasa metrikleri.
+- Veri güncelliğine bağlı dönen yörüngeler ve nabız efekti; azaltılmış hareket ayarı desteklenir.
+- Sanal kasa, işlem geçmişi ve işlem motoru değiştirilmedi. Yayın ve test doğrulaması bekleniyor.
+
 ## 2026-11-27 — v0.9.41 GitHub çalışma ve yayın hatalarının giderilmesi
 
 - Bitcoin ve altcoin mumlarının zaman hizalaması kontrolünde tekrar kullanılan sonuç listesinin değiştirilmesi düzeltildi. Başarısız regresyon testi korunarak 255 testin başarılı olduğu GitHub Actions üzerinde doğrulandı.
