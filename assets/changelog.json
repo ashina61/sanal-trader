@@ -3,6 +3,15 @@
   "updatedAt": "2026-12-01",
   "releases": [
     {
+      "version": "0.9.51-research.2",
+      "date": "2026-12-02",
+      "title": "Global fırsat keşfi",
+      "details": [
+        "Solana, Base ve Ethereum için DEX keşif ve likidite/hacim taraması eklendi.",
+        "Üç saatlik salt okunur araştırma raporu; emir üretmez."
+      ]
+    },
+    {
       "version": "0.9.51-research.1",
       "date": "2026-12-02",
       "title": "Autonomous Learning araştırma motoru",

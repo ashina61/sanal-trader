@@ -1,3 +1,8 @@
+## 2026-12-02 — v0.9.51-research.2 Global fırsat keşfi
+
+- Solana, Base ve Ethereum için DEX keşif ve likidite/hacim taraması eklendi.
+- Üç saatlik salt okunur araştırma raporu; emir üretmez.
+
 ## 2026-12-02 — v0.9.51-research.1 Autonomous Learning
 
 - Dört strateji ve üç işlem süresi için kronolojik araştırma turnuvası eklendi.
