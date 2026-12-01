@@ -3,6 +3,16 @@
   "updatedAt": "2026-12-01",
   "releases": [
     {
+      "version": "0.9.49",
+      "date": "2026-12-01",
+      "title": "NEXUS dört sektörlü komuta arayüzü",
+      "details": [
+        "CORE, SENTINEL, NEURAL ve MATRIX sektörlerine ayrı renk kimliği ve robot ışıkları eklendi.",
+        "Dört sektör arasında doğrudan geçiş sağlayan kompakt kontrol şeridi eklendi.",
+        "Sayfa arka planları sektör rengine bağlandı; mevcut navigasyon ve işlevler korundu."
+      ]
+    },
+    {
       "version": "0.9.48",
       "date": "2026-12-01",
       "title": "NEXUS Android robot kimliği",

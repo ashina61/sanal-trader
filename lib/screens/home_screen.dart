@@ -630,6 +630,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    final accent = _sectorColors[_tab];
     final wide = MediaQuery.sizeOf(context).width >= 900 &&
         MediaQuery.sizeOf(context).height >= 480;
     return Scaffold(
@@ -638,7 +639,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         title: const Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.smart_toy_outlined, color: PremiumColors.gold),
           SizedBox(width: 8),
-          Text('NEXUS 0.9.48', style: TextStyle(letterSpacing: 2,
+          Text('NEXUS 0.9.49', style: TextStyle(letterSpacing: 2,
             fontWeight: FontWeight.w900, fontSize: 16)),
         ]),
         actions: [
@@ -667,14 +668,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ),
         if (wide) const VerticalDivider(width: 1),
         Expanded(child: DecoratedBox(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft, end: Alignment.bottomRight,
-            colors: [Color(0x5521143A), Color(0x22080910),
-              Color(0x550B1021)])),
+        decoration: BoxDecoration(
+          gradient: RadialGradient(center: Alignment.topCenter, radius: 1.2,
+            colors: [accent.withValues(alpha: .18), const Color(0xEE080B14)])),
         child: Center(child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1440),
-          child: RefreshIndicator(
+          child: Column(children: [
+            _SectorStrip(index: _tab, onSelect: (next) => setState(() => _tab = next)),
+            Expanded(child: RefreshIndicator(
+            color: accent,
             onRefresh: _refresh,
             child: KeyedSubtree(key: ValueKey(_tab), child: switch (_tab) {
               0 => _panel(),
@@ -682,7 +684,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               2 => _bot(),
               _ => _profit(),
             }),
-          ),
+          )),
+          ]),
         )),
       )),
       ]),
@@ -724,7 +727,7 @@ class _NexusModule extends StatelessWidget {
   Widget build(BuildContext context) => PremiumSurface(
     padding: const EdgeInsets.all(12),
     child: Row(children: [
-      RepaintBoundary(child: _NexusAndroid(active: active)),
+      RepaintBoundary(child: _NexusAndroid(active: active, accent: _sectorColors[title.startsWith('01') ? 0 : title.startsWith('02') ? 1 : title.startsWith('03') ? 2 : 3])),
       const SizedBox(width: 10),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Text('NEXUS / ANDROID CORE', style: TextStyle(fontSize: 9, letterSpacing: 1.4, color: PremiumColors.muted)),
@@ -926,8 +929,9 @@ class _SweepPainter extends CustomPainter {
 }
 
 class _NexusAndroid extends StatefulWidget {
-  const _NexusAndroid({required this.active});
+  const _NexusAndroid({required this.active, required this.accent});
   final bool active;
+  final Color accent;
   @override
   State<_NexusAndroid> createState() => _NexusAndroidState();
 }
@@ -945,17 +949,18 @@ class _NexusAndroidState extends State<_NexusAndroid> with SingleTickerProviderS
   @override
   void dispose() { pulse.dispose(); super.dispose(); }
   @override
-  Widget build(BuildContext context) => Semantics(label: widget.active ? 'Robot: sunucu verisi güncel' : 'Robot: veri kontrolü', child: SizedBox(width: 112, height: 132, child: CustomPaint(painter: _AndroidPainter(pulse, widget.active))));
+  Widget build(BuildContext context) => Semantics(label: widget.active ? 'Robot: sunucu verisi güncel' : 'Robot: veri kontrolü', child: SizedBox(width: 112, height: 132, child: CustomPaint(painter: _AndroidPainter(pulse, widget.active, widget.accent))));
 }
 class _AndroidPainter extends CustomPainter {
-  _AndroidPainter(this.pulse, this.active) : super(repaint: pulse);
+  _AndroidPainter(this.pulse, this.active, this.accent) : super(repaint: pulse);
+  final Color accent;
   final Animation<double> pulse;
   final bool active;
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
     canvas.scale(size.width / 112, size.height / 132);
-    final light = active ? const Color(0xFF64DFFF) : const Color(0xFF82758F);
+    final light = active ? accent : const Color(0xFF82758F);
     final metal = Paint()..shader = const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFB4B9D0), Color(0xFF41455E), Color(0xFF141827)]).createShader(const Rect.fromLTWH(10, 8, 92, 120));
     final edge = Paint()..color = const Color(0xFF787FA8)..style = PaintingStyle.stroke..strokeWidth = 1;
     final dark = Paint()..color = const Color(0xFF101421);
@@ -993,5 +998,40 @@ class _AndroidPainter extends CustomPainter {
     canvas.restore();
   }
   @override
-  bool shouldRepaint(covariant _AndroidPainter oldDelegate) => oldDelegate.active != active || oldDelegate.pulse != pulse;
+  bool shouldRepaint(covariant _AndroidPainter oldDelegate) => oldDelegate.active != active || oldDelegate.pulse != pulse || oldDelegate.accent != accent;
+}
+
+const _sectorColors = [Color(0xFF64DFFF), Color(0xFF54F2A9), Color(0xFFBD91FF), Color(0xFFFFC16D)];
+const _sectorNames = ['CORE', 'SENTINEL', 'NEURAL', 'MATRIX'];
+class _SectorStrip extends StatelessWidget {
+  const _SectorStrip({required this.index, required this.onSelect});
+  final int index;
+  final ValueChanged<int> onSelect;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+    child: Row(children: [
+      for (var i = 0; i < 4; i++) Expanded(child: Padding(
+        padding: EdgeInsets.only(right: i == 3 ? 0 : 4),
+        child: Semantics(selected: i == index, button: true, child: InkWell(
+          onTap: () => onSelect(i),
+          borderRadius: BorderRadius.circular(6),
+          child: AnimatedContainer(
+            duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 180),
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
+            decoration: BoxDecoration(
+              color: _sectorColors[i].withValues(alpha: i == index ? .16 : .035),
+              border: Border.all(color: _sectorColors[i].withValues(alpha: i == index ? .85 : .2)),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Text('0${i + 1}', style: TextStyle(fontSize: 9, color: _sectorColors[i])),
+              const SizedBox(height: 3),
+              FittedBox(fit: BoxFit.scaleDown, child: Text(_sectorNames[i], style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: .6, color: i == index ? _sectorColors[i] : PremiumColors.muted))),
+            ]),
+          ),
+        )),
+      )),
+    ]),
+  );
 }

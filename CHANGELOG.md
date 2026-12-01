@@ -1,3 +1,9 @@
+## 2026-12-01 — v0.9.49 NEXUS dört sektörlü komuta arayüzü
+
+- CORE, SENTINEL, NEURAL ve MATRIX sektörlerine ayrı renk kimliği ve robot ışıkları eklendi.
+- Dört sektör arasında doğrudan geçiş sağlayan kompakt kontrol şeridi eklendi.
+- Sayfa arka planları sektör rengine bağlandı; mevcut navigasyon ve işlevler korundu.
+
 ## 2026-12-01 — v0.9.48 NEXUS Android robot kimliği
 
 - Dört ana sayfanın modül başlığına özgün metal robot çizimi, ışıklı gözler ve enerji çekirdeği eklendi.
