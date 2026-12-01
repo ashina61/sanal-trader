@@ -1,3 +1,9 @@
+## 2026-12-02 — v0.9.51-research.1 Autonomous Learning
+
+- Dört strateji ve üç işlem süresi için kronolojik araştırma turnuvası eklendi.
+- Maliyet stres testi ve bağımsız doğrulama bölümü eklendi; canlı emir entegrasyonu yok.
+- Sanal kasa ve işlem geçmişi korunuyor.
+
 ## 2026-12-01 — v0.9.51 BLACK MACHINE endüstriyel arayüz
 
 - Ortak yüzeyler, kasa ve performans kartları grafit metal ve amber paletine geçirildi.
