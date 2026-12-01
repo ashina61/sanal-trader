@@ -3,6 +3,16 @@
   "updatedAt": "2026-12-01",
   "releases": [
     {
+      "version": "0.9.51-research.1",
+      "date": "2026-12-02",
+      "title": "Autonomous Learning araştırma motoru",
+      "details": [
+        "Dört strateji ve üç işlem süresi için kronolojik araştırma turnuvası eklendi.",
+        "Maliyet stres testi ve bağımsız doğrulama bölümü eklendi; canlı emir entegrasyonu yok.",
+        "Sanal kasa ve işlem geçmişi korunuyor."
+      ]
+    },
+    {
       "version": "0.9.51",
       "date": "2026-12-01",
       "title": "BLACK MACHINE endüstriyel arayüz",
