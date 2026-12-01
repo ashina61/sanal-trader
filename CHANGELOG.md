@@ -1,3 +1,9 @@
+## 2026-12-01 — v0.9.46 NEXUS holografik komuta merkezi
+
+- Geniş ekranlarda iki sütunlu modül düzeni, mobilde tek sütun korundu.
+- Gerçek aday sayısına bağlı şematik radar ve sunucu karar mimarisi eklendi.
+- Panel boşlukları azaltıldı; işlem motoru ve kasa değişmedi.
+
 ## 2026-12-01 — v0.9.45 NEXUS terminal yüzeyleri ve alt ekranlar
 
 - Ortak terminal ızgarası, köşe çizgileri ve mor yüzeyler uygulandı.

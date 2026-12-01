@@ -85,10 +85,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Widget _panel() {
     final s = _snapshot;
     final plan = s?.decisionPlan ?? const <String, dynamic>{};
-    return ListView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 22),
-      children: [
+    return _NexusLayout(children: [
         _NexusModule(title: '01 / Portföy çekirdeği', detail: s == null ? 'Veri bekleniyor' : s.runtimeLabelAt(DateTime.now()), active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false), icon: Icons.hexagon_outlined),
         const SizedBox(height: 9),
         CompactWalletCard(
@@ -175,11 +172,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ? chartLearn['byVerdict'] as Map : const {};
     final dex = s?.freeDexRadar ?? const <String, dynamic>{};
     final smart = s?.smartMoney ?? const <String, dynamic>{};
-    return ListView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 22),
-      children: [
+    return _NexusLayout(children: [
         _NexusModule(title: '02 / Fırsat Radarı', detail: '${s?.tracked ?? 0} parite · ${candidates.length} aday', active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false), icon: Icons.radar),
+        const SizedBox(height: 8),
+        _NexusRadar(symbols: candidates.take(6).map((item) => item['symbol']?.toString() ?? '—').toList(), tracked: s?.tracked ?? 0),
         const SizedBox(height: 8),
         PremiumSurface(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start,
@@ -402,10 +398,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ? plan['sizeAudit'] as Map : const {};
     final riskTicket = plan['action'] == 'BUY' &&
         sizing['mode'] == 'QUALIFIED_SPOT_BREAKOUT_RISK_BUDGET';
-    return ListView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 22),
-      children: [
+    return _NexusLayout(children: [
         PremiumSurface(child: Column(
           crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
@@ -508,6 +501,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         const SizedBox(height: 9),
         _NexusModule(title: '03 / Karar ağı', detail: plan['action']?.toString() ?? 'WAIT', active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false), icon: Icons.hub_outlined),
         const SizedBox(height: 9),
+        _NexusNetwork(action: plan['action']?.toString() ?? 'WAIT', ai: ai['status']?.toString() ?? '—', tracked: s?.tracked ?? 0, blocked: stopBurst || noSpotNet || noShortNet),
+        const SizedBox(height: 9),
         ExecutionPipelineCard(snapshot: s),
         const SizedBox(height: 9),
         TradeLearningCard(snapshot: s),
@@ -540,10 +535,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final performance = s?.performance ?? const <String, dynamic>{};
     final growth = s?.pnlTry;
     final positive = (growth ?? 0) >= 0;
-    return ListView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 22),
-      children: [
+    return _NexusLayout(children: [
         _NexusModule(title: '04 / Net Performans', detail: s == null ? 'Veri bekleniyor' : formatTry(s.equityTry), active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false), icon: Icons.query_stats),
         const SizedBox(height: 8),
         PremiumSurface(
@@ -650,6 +642,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             fontWeight: FontWeight.w900, fontSize: 19)),
         ]),
         actions: [
+          if (wide) Center(child: Text(_snapshot == null ? 'VERİ BEKLENİYOR' : _snapshot!.runtimeLabelAt(DateTime.now()), style: const TextStyle(fontSize: 11, color: PremiumColors.muted))),
           IconButton(
             tooltip: 'Güncelleme geçmişi', onPressed: _showUpdates,
             icon: const Icon(Icons.history)),
@@ -680,7 +673,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             colors: [Color(0x5521143A), Color(0x22080910),
               Color(0x550B1021)])),
         child: Center(child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1040),
+          constraints: const BoxConstraints(maxWidth: 1440),
           child: RefreshIndicator(
             onRefresh: _refresh,
             child: KeyedSubtree(key: ValueKey(_tab), child: switch (_tab) {
@@ -784,4 +777,102 @@ class _NexusRing extends CustomPainter {
   }
   @override
   bool shouldRepaint(covariant _NexusRing oldDelegate) => false;
+}
+
+class _NexusLayout extends StatelessWidget {
+  const _NexusLayout({required this.children});
+  final List<Widget> children;
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, constraints) {
+    if (constraints.maxWidth < 900) {
+      return ListView(physics: const AlwaysScrollableScrollPhysics(), padding: const EdgeInsets.fromLTRB(12, 10, 12, 22), children: children);
+    }
+    final panels = children.where((w) => w is! SizedBox).toList();
+    if (panels.isEmpty) return const SizedBox.shrink();
+    return ListView(physics: const AlwaysScrollableScrollPhysics(), padding: const EdgeInsets.all(16), children: [
+      panels.first,
+      const SizedBox(height: 12),
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        for (var col = 0; col < 2; col++) ...[
+          if (col == 1) const SizedBox(width: 12),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            for (var i = col + 1; i < panels.length; i += 2) Padding(padding: const EdgeInsets.only(bottom: 12), child: panels[i]),
+          ])),
+        ],
+      ]),
+    ]);
+  });
+}
+
+class _NexusRadar extends StatelessWidget {
+  const _NexusRadar({required this.symbols, required this.tracked});
+  final List<String> symbols;
+  final int tracked;
+  @override
+  Widget build(BuildContext context) => PremiumSurface(child: Column(children: [
+    const PremiumSectionTitle(title: 'Sinyal haritası'),
+    const SizedBox(height: 8),
+    SizedBox(height: 180, width: double.infinity, child: CustomPaint(painter: _RadarMap(symbols.length), child: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+      Text('$tracked', style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
+      const Text('PARİTE', style: TextStyle(fontSize: 10, letterSpacing: 2, color: PremiumColors.muted)),
+    ])))),
+    Wrap(spacing: 8, runSpacing: 6, children: [
+      for (var i = 0; i < symbols.length; i++) Text('${i + 1} / ${symbols[i]}', style: const TextStyle(fontSize: 11, color: PremiumColors.gold)),
+      if (symbols.isEmpty) const Text('Onaylı teknik aday yok', style: TextStyle(fontSize: 12, color: PremiumColors.muted)),
+    ]),
+    const SizedBox(height: 5),
+    const Text('Şematik aday görünümü · konum ve mesafe fiyat verisi değildir.', style: TextStyle(fontSize: 10, color: PremiumColors.muted)),
+  ]));
+}
+class _RadarMap extends CustomPainter {
+  const _RadarMap(this.count);
+  final int count;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide / 2 - 5;
+    final p = Paint()..color = PremiumColors.border..style = PaintingStyle.stroke..strokeWidth = 1;
+    for (final scale in [.45, .72, 1.0]) { canvas.drawCircle(c, r * scale, p); }
+    for (var i = 0; i < 8; i++) {
+      final a = i * math.pi / 4;
+      canvas.drawLine(c + Offset(math.cos(a), math.sin(a)) * r * .45, c + Offset(math.cos(a), math.sin(a)) * r, p);
+    }
+    for (var i = 0; i < count; i++) {
+      final a = i * math.pi / 3 - math.pi / 2;
+      final dot = c + Offset(math.cos(a), math.sin(a)) * r * .82;
+      canvas.drawCircle(dot, 8, Paint()..color = const Color(0x3364DFFF));
+      canvas.drawCircle(dot, 3.5, Paint()..color = const Color(0xFF64DFFF));
+    }
+  }
+  @override
+  bool shouldRepaint(covariant _RadarMap oldDelegate) => oldDelegate.count != count;
+}
+class _NexusNetwork extends StatelessWidget {
+  const _NexusNetwork({required this.action, required this.ai, required this.tracked, required this.blocked});
+  final String action, ai;
+  final int tracked;
+  final bool blocked;
+  @override
+  Widget build(BuildContext context) => PremiumSurface(child: Column(children: [
+    const PremiumSectionTitle(title: 'Karar mimarisi'),
+    const SizedBox(height: 12),
+    Row(children: [
+      Expanded(child: _node(Icons.radar, 'PİYASA', '$tracked parite')),
+      const Icon(Icons.arrow_forward, size: 16, color: PremiumColors.muted),
+      Expanded(child: _node(Icons.hub_outlined, 'AI', ai)),
+      const Icon(Icons.arrow_forward, size: 16, color: PremiumColors.muted),
+      Expanded(child: _node(Icons.shield_outlined, 'RİSK', blocked ? 'Kısıtlı' : 'Kontrol')),
+    ]),
+    const SizedBox(height: 8),
+    const Icon(Icons.arrow_downward, color: PremiumColors.gold, size: 18),
+    _node(Icons.bolt, 'SON KARAR', action),
+    const SizedBox(height: 4),
+    const Text('Sunucudan gelen karar özeti · şematik akış', style: TextStyle(fontSize: 10, color: PremiumColors.muted)),
+  ]));
+  Widget _node(IconData icon, String label, String value) => Column(children: [
+    Icon(icon, color: PremiumColors.gold, size: 26),
+    const SizedBox(height: 4),
+    Text(label, style: const TextStyle(fontSize: 10, color: PremiumColors.muted)),
+    Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),
+  ]);
 }

@@ -3,6 +3,16 @@
   "updatedAt": "2026-12-01",
   "releases": [
     {
+      "version": "0.9.46",
+      "date": "2026-12-01",
+      "title": "NEXUS holografik komuta merkezi",
+      "details": [
+        "Geniş ekranlarda iki sütunlu modül düzeni, mobilde tek sütun korundu.",
+        "Gerçek aday sayısına bağlı şematik radar ve sunucu karar mimarisi eklendi.",
+        "Panel boşlukları azaltıldı; işlem motoru ve kasa değişmedi."
+      ]
+    },
+    {
       "version": "0.9.45",
       "date": "2026-12-01",
       "title": "NEXUS terminal yüzeyleri ve alt ekranlar",
