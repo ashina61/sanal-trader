@@ -3,6 +3,16 @@
   "updatedAt": "2026-12-01",
   "releases": [
     {
+      "version": "0.9.48",
+      "date": "2026-12-01",
+      "title": "NEXUS Android robot kimliği",
+      "details": [
+        "Dört ana sayfanın modül başlığına özgün metal robot çizimi, ışıklı gözler ve enerji çekirdeği eklendi.",
+        "Robot ışıkları sunucu veri sağlığına bağlı; azaltılmış hareket ayarına uyumlu.",
+        "Görünür sürüm etiketi ve paket sürümü eşitlendi; kasa ve motor değiştirilmedi."
+      ]
+    },
+    {
       "version": "0.9.47",
       "date": "2026-12-01",
       "title": "NEXUS canlı radar animasyonu",

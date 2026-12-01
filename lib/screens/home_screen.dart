@@ -636,10 +636,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       appBar: AppBar(
         toolbarHeight: 54,
         title: const Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.hexagon_outlined, color: PremiumColors.gold),
+          Icon(Icons.smart_toy_outlined, color: PremiumColors.gold),
           SizedBox(width: 8),
-          Text('NEXUS', style: TextStyle(letterSpacing: 3,
-            fontWeight: FontWeight.w900, fontSize: 19)),
+          Text('NEXUS 0.9.48', style: TextStyle(letterSpacing: 2,
+            fontWeight: FontWeight.w900, fontSize: 16)),
         ]),
         actions: [
           if (wide) Center(child: Text(_snapshot == null ? 'VERİ BEKLENİYOR' : _snapshot!.runtimeLabelAt(DateTime.now()), style: const TextStyle(fontSize: 11, color: PremiumColors.muted))),
@@ -724,14 +724,18 @@ class _NexusModule extends StatelessWidget {
   Widget build(BuildContext context) => PremiumSurface(
     padding: const EdgeInsets.all(12),
     child: Row(children: [
-      RepaintBoundary(child: _NexusOrbit(active: active, icon: icon)),
-      const SizedBox(width: 14),
+      RepaintBoundary(child: _NexusAndroid(active: active)),
+      const SizedBox(width: 10),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('NEXUS / ANDROID CORE', style: TextStyle(fontSize: 9, letterSpacing: 1.4, color: PremiumColors.muted)),
+        const SizedBox(height: 5),
         Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: PremiumColors.gold)),
         const SizedBox(height: 4),
         Text(detail, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12)),
         const SizedBox(height: 4),
         Text(active ? 'VERİ GÜNCEL' : 'VERİ KONTROLÜ', style: TextStyle(fontSize: 10, letterSpacing: 1, color: active ? PremiumColors.emerald : PremiumColors.muted)),
+        const SizedBox(height: 4),
+        SizedBox(width: 32, height: 32, child: FittedBox(child: _NexusOrbit(active: active, icon: icon))),
       ])),
     ]),
   );
@@ -919,4 +923,75 @@ class _SweepPainter extends CustomPainter {
   }
   @override
   bool shouldRepaint(covariant _SweepPainter oldDelegate) => oldDelegate.animation != animation;
+}
+
+class _NexusAndroid extends StatefulWidget {
+  const _NexusAndroid({required this.active});
+  final bool active;
+  @override
+  State<_NexusAndroid> createState() => _NexusAndroidState();
+}
+class _NexusAndroidState extends State<_NexusAndroid> with SingleTickerProviderStateMixin {
+  late final AnimationController pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400));
+  void sync() {
+    if (widget.active && !MediaQuery.disableAnimationsOf(context) && TickerMode.of(context)) {
+      if (!pulse.isAnimating) pulse.repeat(reverse: true);
+    } else { pulse.stop(); }
+  }
+  @override
+  void didChangeDependencies() { super.didChangeDependencies(); sync(); }
+  @override
+  void didUpdateWidget(covariant _NexusAndroid oldWidget) { super.didUpdateWidget(oldWidget); sync(); }
+  @override
+  void dispose() { pulse.dispose(); super.dispose(); }
+  @override
+  Widget build(BuildContext context) => Semantics(label: widget.active ? 'Robot: sunucu verisi güncel' : 'Robot: veri kontrolü', child: SizedBox(width: 112, height: 132, child: CustomPaint(painter: _AndroidPainter(pulse, widget.active))));
+}
+class _AndroidPainter extends CustomPainter {
+  _AndroidPainter(this.pulse, this.active) : super(repaint: pulse);
+  final Animation<double> pulse;
+  final bool active;
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 112, size.height / 132);
+    final light = active ? const Color(0xFF64DFFF) : const Color(0xFF82758F);
+    final metal = Paint()..shader = const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFB4B9D0), Color(0xFF41455E), Color(0xFF141827)]).createShader(const Rect.fromLTWH(10, 8, 92, 120));
+    final edge = Paint()..color = const Color(0xFF787FA8)..style = PaintingStyle.stroke..strokeWidth = 1;
+    final dark = Paint()..color = const Color(0xFF101421);
+    void plate(List<Offset> points) {
+      final path = Path()..addPolygon(points, true);
+      canvas.drawPath(path, metal);
+      canvas.drawPath(path, edge);
+    }
+    final halo = Paint()..color = light.withValues(alpha: active ? .12 + pulse.value * .10 : .05);
+    canvas.drawCircle(const Offset(56, 57), 50, halo);
+    canvas.drawCircle(const Offset(56, 57), 48, Paint()..color = light.withValues(alpha: .35)..style = PaintingStyle.stroke);
+    plate(const [Offset(8,120),Offset(16,97),Offset(39,87),Offset(73,87),Offset(96,97),Offset(104,120),Offset(88,130),Offset(24,130)]);
+    plate(const [Offset(43,78),Offset(69,78),Offset(72,97),Offset(40,97)]);
+    plate(const [Offset(22,31),Offset(36,15),Offset(76,15),Offset(90,31),Offset(93,63),Offset(78,82),Offset(65,89),Offset(47,89),Offset(34,82),Offset(19,63)]);
+    plate(const [Offset(17,39),Offset(9,44),Offset(9,65),Offset(20,70)]);
+    plate(const [Offset(95,39),Offset(103,44),Offset(103,65),Offset(92,70)]);
+    final visor = Path()..addPolygon(const [Offset(27,37),Offset(85,37),Offset(81,57),Offset(65,62),Offset(56,55),Offset(47,62),Offset(31,57)], true);
+    canvas.drawPath(visor, dark);
+    canvas.drawPath(visor, edge);
+    final glow = Paint()..color = light.withValues(alpha: active ? .55 + pulse.value * .45 : .5)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);
+    final solid = Paint()..color = light;
+    for (final eye in [const Rect.fromLTWH(33,43,17,5),const Rect.fromLTWH(62,43,17,5)]) {
+      canvas.drawRect(eye.inflate(2), glow);
+      canvas.drawRect(eye, solid);
+    }
+    plate(const [Offset(37,66),Offset(48,62),Offset(64,62),Offset(75,66),Offset(68,78),Offset(44,78)]);
+    for (var i = 0; i < 5; i++) {
+      canvas.drawLine(Offset(46+i*5,68),Offset(46+i*5,74),dark..strokeWidth=2);
+    }
+    canvas.drawLine(const Offset(56,18),const Offset(56,30),solid..strokeWidth=2);
+    canvas.drawCircle(const Offset(56,111), 13, dark);
+    canvas.drawCircle(const Offset(56,111), 11, Paint()..color=light..style=PaintingStyle.stroke..strokeWidth=1.5);
+    canvas.drawCircle(const Offset(56,111), 7, glow);
+    canvas.drawCircle(const Offset(56,111), 4, solid);
+    canvas.restore();
+  }
+  @override
+  bool shouldRepaint(covariant _AndroidPainter oldDelegate) => oldDelegate.active != active || oldDelegate.pulse != pulse;
 }

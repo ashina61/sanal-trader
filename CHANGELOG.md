@@ -1,3 +1,9 @@
+## 2026-12-01 — v0.9.48 NEXUS Android robot kimliği
+
+- Dört ana sayfanın modül başlığına özgün metal robot çizimi, ışıklı gözler ve enerji çekirdeği eklendi.
+- Robot ışıkları sunucu veri sağlığına bağlı; azaltılmış hareket ayarına uyumlu.
+- Görünür sürüm etiketi ve paket sürümü eşitlendi; kasa ve motor değiştirilmedi.
+
 ## 2026-12-01 — v0.9.47 NEXUS canlı radar animasyonu
 
 - Radar tarama animasyonu sunucu verisi güncelken çalışır; eski veri ve azaltılmış hareket ayarında durur.
