@@ -3,6 +3,16 @@
   "updatedAt": "2026-12-01",
   "releases": [
     {
+      "version": "0.9.47",
+      "date": "2026-12-01",
+      "title": "NEXUS canlı radar animasyonu",
+      "details": [
+        "Radar tarama animasyonu sunucu verisi güncelken çalışır; eski veri ve azaltılmış hareket ayarında durur.",
+        "Aday noktaları gerçek aday sayısına bağlı kalır; tarama çizgisi dekoratiftir.",
+        "Sanal kasa ve işlem motoru değiştirilmedi."
+      ]
+    },
+    {
       "version": "0.9.46",
       "date": "2026-12-01",
       "title": "NEXUS holografik komuta merkezi",

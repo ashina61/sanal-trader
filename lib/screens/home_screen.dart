@@ -175,7 +175,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     return _NexusLayout(children: [
         _NexusModule(title: '02 / Fırsat Radarı', detail: '${s?.tracked ?? 0} parite · ${candidates.length} aday', active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false), icon: Icons.radar),
         const SizedBox(height: 8),
-        _NexusRadar(symbols: candidates.take(6).map((item) => item['symbol']?.toString() ?? '—').toList(), tracked: s?.tracked ?? 0),
+        _NexusRadar(symbols: candidates.take(6).map((item) => item['symbol']?.toString() ?? '—').toList(), tracked: s?.tracked ?? 0, active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false)),
         const SizedBox(height: 8),
         PremiumSurface(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start,
@@ -805,17 +805,22 @@ class _NexusLayout extends StatelessWidget {
 }
 
 class _NexusRadar extends StatelessWidget {
-  const _NexusRadar({required this.symbols, required this.tracked});
+  const _NexusRadar({required this.symbols, required this.tracked, required this.active});
+  final bool active;
   final List<String> symbols;
   final int tracked;
   @override
   Widget build(BuildContext context) => PremiumSurface(child: Column(children: [
     const PremiumSectionTitle(title: 'Sinyal haritası'),
     const SizedBox(height: 8),
-    SizedBox(height: 180, width: double.infinity, child: CustomPaint(painter: _RadarMap(symbols.length), child: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+    SizedBox(height: 180, width: double.infinity, child: Stack(alignment: Alignment.center, children: [
+      Positioned.fill(child: CustomPaint(painter: _RadarMap(symbols.length))),
+      Positioned.fill(child: RepaintBoundary(child: _RadarSweep(active: active))),
+      Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
       Text('$tracked', style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
       const Text('PARİTE', style: TextStyle(fontSize: 10, letterSpacing: 2, color: PremiumColors.muted)),
-    ])))),
+    ])),
+    ])),
     Wrap(spacing: 8, runSpacing: 6, children: [
       for (var i = 0; i < symbols.length; i++) Text('${i + 1} / ${symbols[i]}', style: const TextStyle(fontSize: 11, color: PremiumColors.gold)),
       if (symbols.isEmpty) const Text('Onaylı teknik aday yok', style: TextStyle(fontSize: 12, color: PremiumColors.muted)),
@@ -875,4 +880,43 @@ class _NexusNetwork extends StatelessWidget {
     Text(label, style: const TextStyle(fontSize: 10, color: PremiumColors.muted)),
     Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),
   ]);
+}
+
+class _RadarSweep extends StatefulWidget {
+  const _RadarSweep({required this.active});
+  final bool active;
+  @override
+  State<_RadarSweep> createState() => _RadarSweepState();
+}
+class _RadarSweepState extends State<_RadarSweep> with SingleTickerProviderStateMixin {
+  late final AnimationController sweep = AnimationController(vsync: this, duration: const Duration(seconds: 8));
+  void sync() {
+    if (widget.active && !MediaQuery.disableAnimationsOf(context) && TickerMode.of(context)) {
+      if (!sweep.isAnimating) sweep.repeat();
+    } else { sweep.stop(); }
+  }
+  @override
+  void didChangeDependencies() { super.didChangeDependencies(); sync(); }
+  @override
+  void didUpdateWidget(covariant _RadarSweep oldWidget) { super.didUpdateWidget(oldWidget); sync(); }
+  @override
+  void dispose() { sweep.dispose(); super.dispose(); }
+  @override
+  Widget build(BuildContext context) => widget.active ? CustomPaint(painter: _SweepPainter(sweep)) : const SizedBox.shrink();
+}
+class _SweepPainter extends CustomPainter {
+  _SweepPainter(this.animation) : super(repaint: animation);
+  final Animation<double> animation;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide / 2 - 5;
+    if (r <= 0) return;
+    final a = animation.value * math.pi * 2;
+    final rect = Rect.fromCircle(center: c, radius: r);
+    canvas.drawArc(rect, a - .7, .7, true, Paint()..color = const Color(0x1664DFFF));
+    canvas.drawLine(c, c + Offset(math.cos(a), math.sin(a)) * r, Paint()..color = const Color(0xAA64DFFF)..strokeWidth = 1.4);
+  }
+  @override
+  bool shouldRepaint(covariant _SweepPainter oldDelegate) => oldDelegate.animation != animation;
 }

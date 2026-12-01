@@ -1,3 +1,9 @@
+## 2026-12-01 — v0.9.47 NEXUS canlı radar animasyonu
+
+- Radar tarama animasyonu sunucu verisi güncelken çalışır; eski veri ve azaltılmış hareket ayarında durur.
+- Aday noktaları gerçek aday sayısına bağlı kalır; tarama çizgisi dekoratiftir.
+- Sanal kasa ve işlem motoru değiştirilmedi.
+
 ## 2026-12-01 — v0.9.46 NEXUS holografik komuta merkezi
 
 - Geniş ekranlarda iki sütunlu modül düzeni, mobilde tek sütun korundu.
