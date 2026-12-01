@@ -1,3 +1,9 @@
+## 2026-12-01 — v0.9.50 NEXUS kompakt içerik düzeni
+
+- Büyük robot başlıkları kaldırıldı; ortak kompakt durum şeridi eklendi.
+- Kasa ve radar ana göstergeleri ilk sıraya taşındı; pozisyonlar, öğrenme ve yürütme ayrıntıları açılır bölümlere alındı.
+- Masaüstünde iki sütun ilk içerik kartından başlıyor; mevcut veri ve işlem işlevleri korundu.
+
 ## 2026-12-01 — v0.9.49 NEXUS dört sektörlü komuta arayüzü
 
 - CORE, SENTINEL, NEURAL ve MATRIX sektörlerine ayrı renk kimliği ve robot ışıkları eklendi.

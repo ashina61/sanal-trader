@@ -3,6 +3,16 @@
   "updatedAt": "2026-12-01",
   "releases": [
     {
+      "version": "0.9.50",
+      "date": "2026-12-01",
+      "title": "NEXUS kompakt içerik düzeni",
+      "details": [
+        "Büyük robot başlıkları kaldırıldı; ortak kompakt durum şeridi eklendi.",
+        "Kasa ve radar ana göstergeleri ilk sıraya taşındı; pozisyonlar, öğrenme ve yürütme ayrıntıları açılır bölümlere alındı.",
+        "Masaüstünde iki sütun ilk içerik kartından başlıyor; mevcut veri ve işlem işlevleri korundu."
+      ]
+    },
+    {
       "version": "0.9.49",
       "date": "2026-12-01",
       "title": "NEXUS dört sektörlü komuta arayüzü",

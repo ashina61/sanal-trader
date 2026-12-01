@@ -86,8 +86,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final s = _snapshot;
     final plan = s?.decisionPlan ?? const <String, dynamic>{};
     return _NexusLayout(children: [
-        _NexusModule(title: '01 / Portföy çekirdeği', detail: s == null ? 'Veri bekleniyor' : s.runtimeLabelAt(DateTime.now()), active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false), icon: Icons.hexagon_outlined),
-        const SizedBox(height: 9),
         CompactWalletCard(
           snapshot: s, error: _error, loading: _loading,
           onRefresh: _refresh, onTrades: _showTrades),
@@ -128,8 +126,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         const SizedBox(height: 9),
         PremiumSurface(child: ExpansionTile(
           tilePadding: EdgeInsets.zero,
-          initiallyExpanded: (s?.holdings.isNotEmpty ?? false) ||
-              (s?.shorts.isNotEmpty ?? false),
+          initiallyExpanded: false,
           leading: const Icon(Icons.layers_outlined,
               color: PremiumColors.gold, size: 18),
           title: Text('Açık pozisyonlar (${(s?.holdings.length ?? 0) + (s?.shorts.length ?? 0)})',
@@ -173,8 +170,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final dex = s?.freeDexRadar ?? const <String, dynamic>{};
     final smart = s?.smartMoney ?? const <String, dynamic>{};
     return _NexusLayout(children: [
-        _NexusModule(title: '02 / Fırsat Radarı', detail: '${s?.tracked ?? 0} parite · ${candidates.length} aday', active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false), icon: Icons.radar),
-        const SizedBox(height: 8),
         _NexusRadar(symbols: candidates.take(6).map((item) => item['symbol']?.toString() ?? '—').toList(), tracked: s?.tracked ?? 0, active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false)),
         const SizedBox(height: 8),
         PremiumSurface(
@@ -499,13 +494,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           ],
         )),
         const SizedBox(height: 9),
-        _NexusModule(title: '03 / Karar ağı', detail: plan['action']?.toString() ?? 'WAIT', active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false), icon: Icons.hub_outlined),
-        const SizedBox(height: 9),
         _NexusNetwork(action: plan['action']?.toString() ?? 'WAIT', ai: ai['status']?.toString() ?? '—', tracked: s?.tracked ?? 0, blocked: stopBurst || noSpotNet || noShortNet),
         const SizedBox(height: 9),
-        ExecutionPipelineCard(snapshot: s),
+        _NexusDrawer(title: 'İşlem yürütme hattı', icon: Icons.account_tree_outlined, child: ExecutionPipelineCard(snapshot: s)),
         const SizedBox(height: 9),
-        TradeLearningCard(snapshot: s),
+        _NexusDrawer(title: 'Öğrenme ve işlem istatistikleri', icon: Icons.psychology_outlined, child: TradeLearningCard(snapshot: s)),
         const SizedBox(height: 9),
         PremiumSurface(child: ExpansionTile(
           tilePadding: EdgeInsets.zero,
@@ -536,8 +529,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final growth = s?.pnlTry;
     final positive = (growth ?? 0) >= 0;
     return _NexusLayout(children: [
-        _NexusModule(title: '04 / Net Performans', detail: s == null ? 'Veri bekleniyor' : formatTry(s.equityTry), active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false), icon: Icons.query_stats),
-        const SizedBox(height: 8),
         PremiumSurface(
           gradient: LinearGradient(
               colors: positive
@@ -586,7 +577,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           ),
         ),
         const SizedBox(height: 9),
-        TradeLearningCard(snapshot: s),
+        _NexusDrawer(title: 'Öğrenme ve işlem istatistikleri', icon: Icons.psychology_outlined, child: TradeLearningCard(snapshot: s)),
         const SizedBox(height: 9),
         OutlinedButton.icon(
           onPressed: _showTrades,
@@ -597,7 +588,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           tilePadding: EdgeInsets.zero,
           leading: const Icon(Icons.show_chart,
               color: PremiumColors.gold, size: 18),
-          initiallyExpanded: true,
+          initiallyExpanded: false,
           title: const Text('Kasa eğrisi ve ayrıntılı hesap',
               style: TextStyle(fontSize: 13,
                   fontWeight: FontWeight.w800)),
@@ -639,7 +630,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         title: const Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.smart_toy_outlined, color: PremiumColors.gold),
           SizedBox(width: 8),
-          Text('NEXUS 0.9.49', style: TextStyle(letterSpacing: 2,
+          Text('NEXUS 0.9.50', style: TextStyle(letterSpacing: 2,
             fontWeight: FontWeight.w900, fontSize: 16)),
         ]),
         actions: [
@@ -675,6 +666,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           constraints: const BoxConstraints(maxWidth: 1440),
           child: Column(children: [
             _SectorStrip(index: _tab, onSelect: (next) => setState(() => _tab = next)),
+            Padding(padding: const EdgeInsets.fromLTRB(12, 6, 12, 0), child: _NexusModule(title: ['01 / CORE', '02 / SENTINEL', '03 / NEURAL', '04 / MATRIX'][_tab], detail: _snapshot?.runtimeLabelAt(DateTime.now()) ?? 'Veri bekleniyor', active: _error == null && (_snapshot?.isHealthyAt(DateTime.now()) ?? false), icon: [Icons.hexagon_outlined, Icons.radar, Icons.hub_outlined, Icons.query_stats][_tab])),
             Expanded(child: RefreshIndicator(
             color: accent,
             onRefresh: _refresh,
@@ -737,9 +729,9 @@ class _NexusModule extends StatelessWidget {
         Text(detail, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12)),
         const SizedBox(height: 4),
         Text(active ? 'VERİ GÜNCEL' : 'VERİ KONTROLÜ', style: TextStyle(fontSize: 10, letterSpacing: 1, color: active ? PremiumColors.emerald : PremiumColors.muted)),
-        const SizedBox(height: 4),
-        SizedBox(width: 32, height: 32, child: FittedBox(child: _NexusOrbit(active: active, icon: icon))),
+        
       ])),
+      SizedBox(width: 30, height: 30, child: FittedBox(child: _NexusOrbit(active: active, icon: icon))),
     ]),
   );
 }
@@ -797,13 +789,11 @@ class _NexusLayout extends StatelessWidget {
     final panels = children.where((w) => w is! SizedBox).toList();
     if (panels.isEmpty) return const SizedBox.shrink();
     return ListView(physics: const AlwaysScrollableScrollPhysics(), padding: const EdgeInsets.all(16), children: [
-      panels.first,
-      const SizedBox(height: 12),
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         for (var col = 0; col < 2; col++) ...[
           if (col == 1) const SizedBox(width: 12),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            for (var i = col + 1; i < panels.length; i += 2) Padding(padding: const EdgeInsets.only(bottom: 12), child: panels[i]),
+            for (var i = col; i < panels.length; i += 2) Padding(padding: const EdgeInsets.only(bottom: 12), child: panels[i]),
           ])),
         ],
       ]),
@@ -949,7 +939,7 @@ class _NexusAndroidState extends State<_NexusAndroid> with SingleTickerProviderS
   @override
   void dispose() { pulse.dispose(); super.dispose(); }
   @override
-  Widget build(BuildContext context) => Semantics(label: widget.active ? 'Robot: sunucu verisi güncel' : 'Robot: veri kontrolü', child: SizedBox(width: 112, height: 132, child: CustomPaint(painter: _AndroidPainter(pulse, widget.active, widget.accent))));
+  Widget build(BuildContext context) => Semantics(label: widget.active ? 'Robot: sunucu verisi güncel' : 'Robot: veri kontrolü', child: SizedBox(width: 58, height: 68, child: CustomPaint(painter: _AndroidPainter(pulse, widget.active, widget.accent))));
 }
 class _AndroidPainter extends CustomPainter {
   _AndroidPainter(this.pulse, this.active, this.accent) : super(repaint: pulse);
@@ -1034,4 +1024,18 @@ class _SectorStrip extends StatelessWidget {
       )),
     ]),
   );
+}
+
+class _NexusDrawer extends StatelessWidget {
+  const _NexusDrawer({required this.title, required this.icon, required this.child});
+  final String title;
+  final IconData icon;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => PremiumSurface(child: ExpansionTile(
+    tilePadding: EdgeInsets.zero,
+    leading: Icon(icon, color: PremiumColors.gold, size: 19),
+    title: Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800)),
+    children: [child],
+  ));
 }
