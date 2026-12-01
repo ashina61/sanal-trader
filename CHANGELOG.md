@@ -1,3 +1,9 @@
+## 2026-12-01 — v0.9.45 NEXUS terminal yüzeyleri ve alt ekranlar
+
+- Ortak terminal ızgarası, köşe çizgileri ve mor yüzeyler uygulandı.
+- İşlem detayları, performans grafikleri, karar hattı ve sürüm günlüğü ortak görünüme geçirildi.
+- Sanal kasa ve işlem motoru değişmedi.
+
 ## 2026-12-01 — v0.9.44 NEXUS ortak terminal arayüzü
 
 - Ortak mor terminal teması, navigasyon ve yüzeyler tüm ekranlara uygulandı.

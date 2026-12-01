@@ -43,7 +43,10 @@ class PremiumSurface extends StatelessWidget {
         color: Color(0x189B62FF), blurRadius: 18,
         offset: Offset(0, 5))],
     ),
-    child: child,
+    child: Stack(children: [
+      Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _TerminalCorners()))),
+      child,
+    ]),
   );
 }
 
@@ -65,4 +68,22 @@ class PremiumSectionTitle extends StatelessWidget {
       fontSize: 17, fontWeight: FontWeight.w800))),
     if (trailing != null) trailing!,
   ]);
+}
+
+class _TerminalCorners extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = const Color(0xFF7963B5)..strokeWidth = 1.2..style = PaintingStyle.stroke;
+    final w = size.width, h = size.height;
+    if (w < 24 || h < 24) return;
+    for (final x in [0.0, w]) {
+      for (final y in [0.0, h]) {
+        final dx = x == 0 ? 1.0 : -1.0, dy = y == 0 ? 1.0 : -1.0;
+        final path = Path()..moveTo(x + dx * 12, y + dy * 2)..lineTo(x + dx * 2, y + dy * 2)..lineTo(x + dx * 2, y + dy * 12);
+        canvas.drawPath(path, paint);
+      }
+    }
+  }
+  @override
+  bool shouldRepaint(covariant _TerminalCorners oldDelegate) => false;
 }

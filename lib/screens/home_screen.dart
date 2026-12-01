@@ -549,8 +549,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         PremiumSurface(
           gradient: LinearGradient(
               colors: positive
-                ? const [Color(0xFF18372E), Color(0xFF111F1C)]
-                : const [Color(0xFF352323), Color(0xFF1E1919)]),
+                ? const [Color(0xFF211B38), Color(0xFF101D24)]
+                : const [Color(0xFF301C35), Color(0xFF19121F)]),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text('BAŞLANGIÇTAN BERİ NET SANAL SONUÇ',
@@ -677,18 +677,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft, end: Alignment.bottomRight,
-            colors: [Color(0xFF21143A), PremiumColors.background,
-              Color(0xFF0B1021)])),
+            colors: [Color(0x5521143A), Color(0x22080910),
+              Color(0x550B1021)])),
         child: Center(child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1040),
           child: RefreshIndicator(
             onRefresh: _refresh,
-            child: switch (_tab) {
+            child: KeyedSubtree(key: ValueKey(_tab), child: switch (_tab) {
               0 => _panel(),
               1 => _radar(),
               2 => _bot(),
               _ => _profit(),
-            },
+            }),
           ),
         )),
       )),

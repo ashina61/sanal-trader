@@ -3,6 +3,16 @@
   "updatedAt": "2026-12-01",
   "releases": [
     {
+      "version": "0.9.45",
+      "date": "2026-12-01",
+      "title": "NEXUS terminal yüzeyleri ve alt ekranlar",
+      "details": [
+        "Ortak terminal ızgarası, köşe çizgileri ve mor yüzeyler uygulandı.",
+        "İşlem detayları, performans grafikleri, karar hattı ve sürüm günlüğü ortak görünüme geçirildi.",
+        "Sanal kasa ve işlem motoru değişmedi."
+      ]
+    },
+    {
       "version": "0.9.44",
       "date": "2026-12-01",
       "title": "NEXUS ortak terminal arayüzü",

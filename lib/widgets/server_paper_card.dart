@@ -191,7 +191,7 @@ class ServerPaperCard extends StatelessWidget {
     };
     return PremiumSurface(
       gradient: const LinearGradient(
-        colors: [Color(0xFF164034), Color(0xFF0D1E1B)],
+        colors: [Color(0xFF251744), Color(0xFF080B19)],
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [

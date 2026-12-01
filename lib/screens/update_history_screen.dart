@@ -42,9 +42,9 @@ class UpdateHistoryScreen extends StatelessWidget {
                 style: TextStyle(color: PremiumColors.muted, fontSize: 12),
               ),
               const SizedBox(height: 14),
-              for (final release in releases) Card(
-                color: PremiumColors.panel,
-                margin: const EdgeInsets.only(bottom: 10),
+              for (final release in releases) Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: PremiumSurface(padding: EdgeInsets.zero,
                 child: ExpansionTile(
                   initiallyExpanded: release == releases.first,
                   title: Text(release['title'] as String? ?? '',
@@ -65,7 +65,7 @@ class UpdateHistoryScreen extends StatelessWidget {
                       ),
                   ],
                 ),
-              ),
+              )),
             ],
           );
         },

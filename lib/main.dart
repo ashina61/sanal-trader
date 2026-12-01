@@ -30,7 +30,7 @@ class TradingApp extends StatelessWidget {
           surface: PremiumColors.panel,
           onSurface: Colors.white,
         ),
-        scaffoldBackgroundColor: PremiumColors.background,
+        scaffoldBackgroundColor: Colors.transparent,
         appBarTheme: const AppBarTheme(
           backgroundColor: PremiumColors.background,
           foregroundColor: Colors.white,
@@ -66,7 +66,26 @@ class TradingApp extends StatelessWidget {
           indicatorColor: PremiumColors.goldDim,
         ),
       ),
+      builder: (context, child) => Stack(children: [
+        const Positioned.fill(child: ColoredBox(color: PremiumColors.background)),
+        const Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _NexusGrid()))),
+        if (child != null) child,
+      ]),
       home: const HomeScreen(),
     );
   }
+}
+
+class _NexusGrid extends CustomPainter {
+  const _NexusGrid();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    canvas.drawRect(rect, Paint()..shader = const RadialGradient(center: Alignment.topRight, radius: 1.3, colors: [Color(0xFF25143D), PremiumColors.background]).createShader(rect));
+    final p = Paint()..color = const Color(0x144E75BD)..strokeWidth = .6;
+    for (double x = 0; x < size.width; x += 32) { canvas.drawLine(Offset(x, 0), Offset(x, size.height), p); }
+    for (double y = 0; y < size.height; y += 32) { canvas.drawLine(Offset(0, y), Offset(size.width, y), p); }
+  }
+  @override
+  bool shouldRepaint(covariant _NexusGrid oldDelegate) => false;
 }
