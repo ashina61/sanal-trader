@@ -56,8 +56,8 @@ class ServerPaperOverview extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       gradient: const LinearGradient(begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [Color(0xFF2D1D50), Color(0xFF171329), Color(0xFF080B19)]),
-      borderColor: const Color(0xFF6954A0),
+        colors: [Color(0xFF2D1D50), Color(0xFF20262B), Color(0xFF0B1013)]),
+      borderColor: const Color(0xFF687A83),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           const Icon(Icons.auto_graph_outlined,

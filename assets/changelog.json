@@ -3,6 +3,16 @@
   "updatedAt": "2026-12-01",
   "releases": [
     {
+      "version": "0.9.51",
+      "date": "2026-12-01",
+      "title": "BLACK MACHINE endüstriyel arayüz",
+      "details": [
+        "Ortak yüzeyler, kasa ve performans kartları grafit metal ve amber paletine geçirildi.",
+        "Kasa göstergeleri uygun genişlikte dört sütun; radar ve karar şemaları açılır bölümlere alındı.",
+        "Robot durum şeridi küçültüldü; motor ve kasa verisi korunuyor."
+      ]
+    },
+    {
       "version": "0.9.50",
       "date": "2026-12-01",
       "title": "NEXUS kompakt içerik düzeni",

@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 
 /// Single-wallet app styling; does not import local portfolios or bots.
 abstract final class PremiumColors {
-  static const background = Color(0xFF080910);
-  static const panel = Color(0xFF100D20);
-  static const panelRaised = Color(0xFF171329);
+  static const background = Color(0xFF080A0C);
+  static const panel = Color(0xFF111518);
+  static const panelRaised = Color(0xFF20262B);
   static const emerald = Color(0xFF44E5AB);
   static const emeraldDim = Color(0xFF13392E);
-  static const gold = Color(0xFFB799FF);
-  static const goldDim = Color(0xFF30204F);
+  static const gold = Color(0xFFE3B66D);
+  static const goldDim = Color(0xFF3C3021);
   static const danger = Color(0xFFFF796F);
-  static const muted = Color(0xFFB0A7C8);
-  static const border = Color(0xFF423269);
+  static const muted = Color(0xFFA8B2B9);
+  static const border = Color(0xFF414C53);
 }
 
 class PremiumSurface extends StatelessWidget {
@@ -21,7 +21,7 @@ class PremiumSurface extends StatelessWidget {
     this.padding = const EdgeInsets.all(12),
     this.gradient,
     this.borderColor,
-    this.radius = 12,
+    this.radius = 4,
   });
 
   final Widget child;
@@ -40,7 +40,7 @@ class PremiumSurface extends StatelessWidget {
       border: Border.all(
         color: borderColor ?? PremiumColors.border.withValues(alpha: .85)),
       boxShadow: const [BoxShadow(
-        color: Color(0x189B62FF), blurRadius: 18,
+        color: Color(0x18000000), blurRadius: 5,
         offset: Offset(0, 5))],
     ),
     child: Stack(children: [
@@ -73,7 +73,7 @@ class PremiumSectionTitle extends StatelessWidget {
 class _TerminalCorners extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = const Color(0xFF7963B5)..strokeWidth = 1.2..style = PaintingStyle.stroke;
+    final paint = Paint()..color = const Color(0xFF74818A)..strokeWidth = 1.2..style = PaintingStyle.stroke;
     final w = size.width, h = size.height;
     if (w < 24 || h < 24) return;
     for (final x in [0.0, w]) {

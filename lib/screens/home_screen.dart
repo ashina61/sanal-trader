@@ -170,7 +170,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final dex = s?.freeDexRadar ?? const <String, dynamic>{};
     final smart = s?.smartMoney ?? const <String, dynamic>{};
     return _NexusLayout(children: [
-        _NexusRadar(symbols: candidates.take(6).map((item) => item['symbol']?.toString() ?? '—').toList(), tracked: s?.tracked ?? 0, active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false)),
+        _NexusDrawer(title: 'Radar görselleştirmesi', icon: Icons.radar, child: _NexusRadar(symbols: candidates.take(6).map((item) => item['symbol']?.toString() ?? '—').toList(), tracked: s?.tracked ?? 0, active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false))),
         const SizedBox(height: 8),
         PremiumSurface(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start,
@@ -494,7 +494,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           ],
         )),
         const SizedBox(height: 9),
-        _NexusNetwork(action: plan['action']?.toString() ?? 'WAIT', ai: ai['status']?.toString() ?? '—', tracked: s?.tracked ?? 0, blocked: stopBurst || noSpotNet || noShortNet),
+        _NexusDrawer(title: 'Karar ağı şeması', icon: Icons.hub_outlined, child: _NexusNetwork(action: plan['action']?.toString() ?? 'WAIT', ai: ai['status']?.toString() ?? '—', tracked: s?.tracked ?? 0, blocked: stopBurst || noSpotNet || noShortNet)),
         const SizedBox(height: 9),
         _NexusDrawer(title: 'İşlem yürütme hattı', icon: Icons.account_tree_outlined, child: ExecutionPipelineCard(snapshot: s)),
         const SizedBox(height: 9),
@@ -532,8 +532,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         PremiumSurface(
           gradient: LinearGradient(
               colors: positive
-                ? const [Color(0xFF211B38), Color(0xFF101D24)]
-                : const [Color(0xFF301C35), Color(0xFF19121F)]),
+                ? const [Color(0xFF182C28), Color(0xFF101A18)]
+                : const [Color(0xFF302120), Color(0xFF161315)]),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text('BAŞLANGIÇTAN BERİ NET SANAL SONUÇ',
@@ -630,8 +630,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         title: const Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.smart_toy_outlined, color: PremiumColors.gold),
           SizedBox(width: 8),
-          Text('NEXUS 0.9.50', style: TextStyle(letterSpacing: 2,
-            fontWeight: FontWeight.w900, fontSize: 16)),
+          Text('BLACK MACHINE 0.9.51', style: TextStyle(letterSpacing: 2,
+            fontWeight: FontWeight.w900, fontSize: 12)),
         ]),
         actions: [
           if (wide) Center(child: Text(_snapshot == null ? 'VERİ BEKLENİYOR' : _snapshot!.runtimeLabelAt(DateTime.now()), style: const TextStyle(fontSize: 11, color: PremiumColors.muted))),
@@ -661,7 +661,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         Expanded(child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: RadialGradient(center: Alignment.topCenter, radius: 1.2,
-            colors: [accent.withValues(alpha: .18), const Color(0xEE080B14)])),
+            colors: [accent.withValues(alpha: .18), const Color(0xEE080A0C)])),
         child: Center(child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1440),
           child: Column(children: [
@@ -717,12 +717,12 @@ class _NexusModule extends StatelessWidget {
   final IconData icon;
   @override
   Widget build(BuildContext context) => PremiumSurface(
-    padding: const EdgeInsets.all(12),
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
     child: Row(children: [
       RepaintBoundary(child: _NexusAndroid(active: active, accent: _sectorColors[title.startsWith('01') ? 0 : title.startsWith('02') ? 1 : title.startsWith('03') ? 2 : 3])),
       const SizedBox(width: 10),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('NEXUS / ANDROID CORE', style: TextStyle(fontSize: 9, letterSpacing: 1.4, color: PremiumColors.muted)),
+        const Text('BLACK MACHINE / SYSTEM BUS', style: TextStyle(fontSize: 9, letterSpacing: 1.4, color: PremiumColors.muted)),
         const SizedBox(height: 5),
         Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: PremiumColors.gold)),
         const SizedBox(height: 4),
@@ -939,7 +939,7 @@ class _NexusAndroidState extends State<_NexusAndroid> with SingleTickerProviderS
   @override
   void dispose() { pulse.dispose(); super.dispose(); }
   @override
-  Widget build(BuildContext context) => Semantics(label: widget.active ? 'Robot: sunucu verisi güncel' : 'Robot: veri kontrolü', child: SizedBox(width: 58, height: 68, child: CustomPaint(painter: _AndroidPainter(pulse, widget.active, widget.accent))));
+  Widget build(BuildContext context) => Semantics(label: widget.active ? 'Robot: sunucu verisi güncel' : 'Robot: veri kontrolü', child: SizedBox(width: 48, height: 56, child: CustomPaint(painter: _AndroidPainter(pulse, widget.active, widget.accent))));
 }
 class _AndroidPainter extends CustomPainter {
   _AndroidPainter(this.pulse, this.active, this.accent) : super(repaint: pulse);
@@ -991,7 +991,7 @@ class _AndroidPainter extends CustomPainter {
   bool shouldRepaint(covariant _AndroidPainter oldDelegate) => oldDelegate.active != active || oldDelegate.pulse != pulse || oldDelegate.accent != accent;
 }
 
-const _sectorColors = [Color(0xFF64DFFF), Color(0xFF54F2A9), Color(0xFFBD91FF), Color(0xFFFFC16D)];
+const _sectorColors = [Color(0xFF8CC9DF), Color(0xFF54F2A9), Color(0xFFB4A6DE), Color(0xFFFFC16D)];
 const _sectorNames = ['CORE', 'SENTINEL', 'NEURAL', 'MATRIX'];
 class _SectorStrip extends StatelessWidget {
   const _SectorStrip({required this.index, required this.onSelect});

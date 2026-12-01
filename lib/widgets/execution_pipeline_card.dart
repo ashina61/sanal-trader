@@ -113,9 +113,9 @@ class ExecutionPipelineCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 9),
       decoration: BoxDecoration(
-        color: const Color(0xFF171329),
+        color: const Color(0xFF20262B),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xFF423269))),
+        border: Border.all(color: const Color(0xFF414C53))),
       child: Row(children: [
         Icon(_icons[index], size: 16, color: bad ? PremiumColors.danger
             : good ? PremiumColors.emerald : PremiumColors.gold),

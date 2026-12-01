@@ -35,8 +35,8 @@ class CompactWalletCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       gradient: const LinearGradient(
           begin: Alignment.topLeft, end: Alignment.bottomRight,
-          colors: [Color(0xFF251744), Color(0xFF080B19)]),
-      borderColor: const Color(0xFF6954A0),
+          colors: [Color(0xFF263038), Color(0xFF0B1013)]),
+      borderColor: const Color(0xFF687A83),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           const Icon(Icons.account_balance_wallet_outlined,
@@ -57,7 +57,7 @@ class CompactWalletCard extends StatelessWidget {
             onPressed: loading ? null : onRefresh,
             icon: const Icon(Icons.refresh, size: 19)),
         ]),
-        const Text('NEXUS / PAPER TERMINAL', style: TextStyle(color: Color(0xFFB799FF), fontSize: 10, letterSpacing: 1.2)),
+        const Text('BLACK MACHINE / CAPITAL', style: TextStyle(color: Color(0xFFE3B66D), fontSize: 10, letterSpacing: 1.2)),
         const SizedBox(height: 6),
         Row(children: [Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Text('NET VARLIK', style: TextStyle(color: PremiumColors.muted, fontSize: 11, letterSpacing: 2)),
@@ -82,7 +82,7 @@ class CompactWalletCard extends StatelessWidget {
         ]),
         const SizedBox(height: 16),
         LayoutBuilder(builder: (context, size) {
-          final columns = size.maxWidth >= 520 ? 4 : 2;
+          final columns = size.maxWidth >= 300 ? 4 : 2;
           final width = (size.maxWidth - 8 * (columns - 1)) / columns;
           final items = [
             ('Nakit', s == null ? '—' : formatTry(s.cashTry)),
@@ -94,10 +94,10 @@ class CompactWalletCard extends StatelessWidget {
             for (final metric in items)
               SizedBox(width: width, child: Container(
                 padding: const EdgeInsets.symmetric(
-                    horizontal: 9, vertical: 8),
+                    horizontal: 5, vertical: 8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF151329),
-                  borderRadius: BorderRadius.circular(10)),
+                  color: const Color(0xFF10171B),
+                  borderRadius: BorderRadius.circular(3), border: Border.all(color: PremiumColors.border)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(metric.$1, style: const TextStyle(
@@ -160,7 +160,7 @@ class _AnimatedCoreState extends State<_AnimatedCore> with SingleTickerProviderS
   }
   @override
   Widget build(BuildContext context) => RepaintBoundary(child: SizedBox(
-    width: 86, height: 86,
+    width: 70, height: 70,
     child: CustomPaint(painter: _SignalDial(widget.healthy, _orbit)),
   ));
 }
@@ -188,7 +188,7 @@ class _SignalDial extends CustomPainter {
     paint.strokeCap = StrokeCap.round;
     canvas.drawArc(Rect.fromCircle(center: center, radius: radius - 7), -math.pi / 2 + phase, math.pi * 1.45, false, paint);
     paint.strokeWidth = 1.4;
-    paint.color = const Color(0xFFB799FF);
+    paint.color = const Color(0xFFE3B66D);
     canvas.drawArc(Rect.fromCircle(center: center, radius: radius * .72), .3 - phase, math.pi * 1.2, false, paint);
     for (var i = 0; i < 6; i++) {
       final a = i * math.pi / 3 - math.pi / 2;
