@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 
 /// Single-wallet app styling; does not import local portfolios or bots.
 abstract final class PremiumColors {
-  static const background = Color(0xFF070B18);
-  static const panel = Color(0xFF10192D);
-  static const panelRaised = Color(0xFF17243C);
+  static const background = Color(0xFF080910);
+  static const panel = Color(0xFF100D20);
+  static const panelRaised = Color(0xFF171329);
   static const emerald = Color(0xFF44E5AB);
   static const emeraldDim = Color(0xFF13392E);
-  static const gold = Color(0xFF79B8FF);
-  static const goldDim = Color(0xFF203B68);
+  static const gold = Color(0xFFB799FF);
+  static const goldDim = Color(0xFF30204F);
   static const danger = Color(0xFFFF796F);
-  static const muted = Color(0xFFA0B2CF);
-  static const border = Color(0xFF293D60);
+  static const muted = Color(0xFFB0A7C8);
+  static const border = Color(0xFF423269);
 }
 
 class PremiumSurface extends StatelessWidget {
@@ -35,12 +35,12 @@ class PremiumSurface extends StatelessWidget {
     padding: padding,
     decoration: BoxDecoration(
       color: PremiumColors.panel,
-      gradient: gradient,
+      gradient: gradient ?? const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [PremiumColors.panelRaised, PremiumColors.panel]),
       borderRadius: BorderRadius.circular(radius),
       border: Border.all(
         color: borderColor ?? PremiumColors.border.withValues(alpha: .85)),
       boxShadow: const [BoxShadow(
-        color: Color(0x180A72FF), blurRadius: 18,
+        color: Color(0x189B62FF), blurRadius: 18,
         offset: Offset(0, 5))],
     ),
     child: child,

@@ -34,12 +34,12 @@ class UpdateHistoryScreen extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              const Text('SanalTrader geliştirme günlüğü',
+              const Text('NEXUS / Sürüm günlüğü',
                 style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: PremiumColors.gold)),
               const SizedBox(height: 8),
               const Text(
                 'Yayınlanan sürümlerde neler değişti? Bu notlar GitHub deposundaki kodla birlikte saklanır.',
-                style: TextStyle(color: Colors.white60, fontSize: 12),
+                style: TextStyle(color: PremiumColors.muted, fontSize: 12),
               ),
               const SizedBox(height: 14),
               for (final release in releases) Card(

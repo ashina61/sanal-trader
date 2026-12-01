@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../services/server_paper_repository.dart';
 import '../widgets/server_paper_card.dart';
@@ -88,6 +89,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 22),
       children: [
+        _NexusModule(title: '01 / Portföy çekirdeği', detail: s == null ? 'Veri bekleniyor' : s.runtimeLabelAt(DateTime.now()), active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false), icon: Icons.hexagon_outlined),
+        const SizedBox(height: 9),
         CompactWalletCard(
           snapshot: s, error: _error, loading: _loading,
           onRefresh: _refresh, onTrades: _showTrades),
@@ -176,7 +179,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 22),
       children: [
-        const PremiumSectionTitle(title: 'Fırsat Radarı'),
+        _NexusModule(title: '02 / Fırsat Radarı', detail: '${s?.tracked ?? 0} parite · ${candidates.length} aday', active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false), icon: Icons.radar),
         const SizedBox(height: 8),
         PremiumSurface(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start,
@@ -503,6 +506,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           ],
         )),
         const SizedBox(height: 9),
+        _NexusModule(title: '03 / Karar ağı', detail: plan['action']?.toString() ?? 'WAIT', active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false), icon: Icons.hub_outlined),
+        const SizedBox(height: 9),
         ExecutionPipelineCard(snapshot: s),
         const SizedBox(height: 9),
         TradeLearningCard(snapshot: s),
@@ -539,7 +544,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 22),
       children: [
-        const PremiumSectionTitle(title: 'Net Performans'),
+        _NexusModule(title: '04 / Net Performans', detail: s == null ? 'Veri bekleniyor' : formatTry(s.equityTry), active: _error == null && (s?.isHealthyAt(DateTime.now()) ?? false), icon: Icons.query_stats),
         const SizedBox(height: 8),
         PremiumSurface(
           gradient: LinearGradient(
@@ -639,9 +644,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       appBar: AppBar(
         toolbarHeight: 54,
         title: const Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.auto_graph_outlined, color: PremiumColors.gold),
+          Icon(Icons.hexagon_outlined, color: PremiumColors.gold),
           SizedBox(width: 8),
-          Text('SanalTrader', style: TextStyle(
+          Text('NEXUS', style: TextStyle(letterSpacing: 3,
             fontWeight: FontWeight.w900, fontSize: 19)),
         ]),
         actions: [
@@ -672,8 +677,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft, end: Alignment.bottomRight,
-            colors: [Color(0xFF0B1A16), PremiumColors.background,
-              Color(0xFF0B1113)])),
+            colors: [Color(0xFF21143A), PremiumColors.background,
+              Color(0xFF0B1021)])),
         child: Center(child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1040),
           child: RefreshIndicator(
@@ -714,4 +719,69 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       ),
     );
   }
+}
+
+/// Decorative orbit; active only when server freshness is verified.
+class _NexusModule extends StatelessWidget {
+  const _NexusModule({required this.title, required this.detail, required this.active, required this.icon});
+  final String title, detail;
+  final bool active;
+  final IconData icon;
+  @override
+  Widget build(BuildContext context) => PremiumSurface(
+    padding: const EdgeInsets.all(12),
+    child: Row(children: [
+      RepaintBoundary(child: _NexusOrbit(active: active, icon: icon)),
+      const SizedBox(width: 14),
+      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: PremiumColors.gold)),
+        const SizedBox(height: 4),
+        Text(detail, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12)),
+        const SizedBox(height: 4),
+        Text(active ? 'VERİ GÜNCEL' : 'VERİ KONTROLÜ', style: TextStyle(fontSize: 10, letterSpacing: 1, color: active ? PremiumColors.emerald : PremiumColors.muted)),
+      ])),
+    ]),
+  );
+}
+class _NexusOrbit extends StatefulWidget {
+  const _NexusOrbit({required this.active, required this.icon});
+  final bool active;
+  final IconData icon;
+  @override
+  State<_NexusOrbit> createState() => _NexusOrbitState();
+}
+class _NexusOrbitState extends State<_NexusOrbit> with SingleTickerProviderStateMixin {
+  late final AnimationController orbit = AnimationController(vsync: this, duration: const Duration(seconds: 14));
+  void sync() {
+    if (widget.active && !MediaQuery.disableAnimationsOf(context) && TickerMode.of(context)) {
+      if (!orbit.isAnimating) orbit.repeat();
+    } else { orbit.stop(); }
+  }
+  @override
+  void didChangeDependencies() { super.didChangeDependencies(); sync(); }
+  @override
+  void didUpdateWidget(covariant _NexusOrbit oldWidget) { super.didUpdateWidget(oldWidget); sync(); }
+  @override
+  void dispose() { orbit.dispose(); super.dispose(); }
+  @override
+  Widget build(BuildContext context) => SizedBox(width: 68, height: 68, child: Stack(alignment: Alignment.center, children: [
+    Positioned.fill(child: AnimatedBuilder(animation: orbit, builder: (_, child) => Transform.rotate(angle: orbit.value * 2 * math.pi, child: child), child: CustomPaint(painter: _NexusRing()))),
+    Icon(widget.icon, color: PremiumColors.gold, size: 25),
+  ]));
+}
+class _NexusRing extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final r = size.shortestSide / 2 - 3;
+    final p = Paint()..style = PaintingStyle.stroke..strokeWidth = 1..color = PremiumColors.border;
+    canvas.drawCircle(center, r, p);
+    canvas.drawCircle(center, r - 7, p);
+    p.color = PremiumColors.gold; p.strokeWidth = 2;
+    canvas.drawArc(Rect.fromCircle(center: center, radius: r), 0, math.pi * .8, false, p);
+    p.color = const Color(0xFF64DFFF);
+    canvas.drawArc(Rect.fromCircle(center: center, radius: r - 7), math.pi, math.pi * .7, false, p);
+  }
+  @override
+  bool shouldRepaint(covariant _NexusRing oldDelegate) => false;
 }

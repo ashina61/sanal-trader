@@ -1,7 +1,17 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "releases": [
+    {
+      "version": "0.9.44",
+      "date": "2026-12-01",
+      "title": "NEXUS ortak terminal arayüzü",
+      "details": [
+        "Ortak mor terminal teması, navigasyon ve yüzeyler tüm ekranlara uygulandı.",
+        "Portföy, radar, karar ağı ve performans ekranlarına veri güncelliğine bağlı animasyonlu modül başlıkları eklendi.",
+        "İşlem motoru ve kasa değiştirilmedi; CI doğrulaması bekleniyor."
+      ]
+    },
     {
       "version": "0.9.43",
       "date": "2026-11-30",

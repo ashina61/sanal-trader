@@ -1,3 +1,9 @@
+## 2026-12-01 — v0.9.44 NEXUS ortak terminal arayüzü
+
+- Ortak mor terminal teması, navigasyon ve yüzeyler tüm ekranlara uygulandı.
+- Portföy, radar, karar ağı ve performans ekranlarına veri güncelliğine bağlı animasyonlu modül başlıkları eklendi.
+- İşlem motoru ve kasa değiştirilmedi; CI doğrulaması bekleniyor.
+
 ## 2026-11-30 — v0.9.43 NEXUS dar ekran uyumluluğu
 
 - Tek sanal kasa başlığı geri getirildi, NEXUS markası ve animasyonlar korundu.

@@ -16,7 +16,7 @@ class TradingApp extends StatelessWidget {
   Widget build(BuildContext context) {
     const accent = PremiumColors.gold;
     return MaterialApp(
-      title: 'SanalTrader',
+      title: 'SanalTrader // NEXUS',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
@@ -59,6 +59,8 @@ class TradingApp extends StatelessWidget {
           ),
         ),
         dividerColor: PremiumColors.border,
+        navigationRailTheme: const NavigationRailThemeData(backgroundColor: PremiumColors.panel, indicatorColor: PremiumColors.goldDim, useIndicator: true),
+        expansionTileTheme: const ExpansionTileThemeData(iconColor: PremiumColors.gold, collapsedIconColor: PremiumColors.muted),
         navigationBarTheme: const NavigationBarThemeData(
           backgroundColor: PremiumColors.background,
           indicatorColor: PremiumColors.goldDim,
