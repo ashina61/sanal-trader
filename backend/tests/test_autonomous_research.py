@@ -20,7 +20,9 @@ class ResearchTest(unittest.TestCase):
     def test_no_final_results_for_unselected_strategies(self):
         rows = {i*900000:100.0 for i in range(600)}
         report = tournament({"BTCUSDT": rows, "ETHUSDT": rows})
-        self.assertEqual(len(report["comparisons"]), 12)
+        self.assertEqual(len(report["comparisons"]), 120)
+        self.assertEqual(report["candidateCount"], 120)
+        self.assertEqual(len({(r["lane"], r["horizonBars"]) for r in report["comparisons"]}), 120)
         self.assertTrue(all("finalHoldout" not in row for row in report["comparisons"]))
         self.assertFalse(report["automaticOrder"])
         self.assertFalse(report["walletModified"])

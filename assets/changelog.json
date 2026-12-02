@@ -1,7 +1,17 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "releases": [
+    {
+      "version": "0.9.51-research.4",
+      "date": "2026-12-03",
+      "title": "Geniş strateji turnuvası",
+      "details": [
+        "120 ayrı strateji, yön, eşik ve süre kombinasyonu karşılaştırılır; iki maliyet senaryosu korunur.",
+        "Spot ve short sonuçları ayrı seçilir; final doğrulama yalnız seçilen adayda yapılır.",
+        "Araştırma sanal kasaya emir göndermez; mevcut geçmiş korunur."
+      ]
+    },
     {
       "version": "0.9.51-research.3",
       "date": "2026-12-02",

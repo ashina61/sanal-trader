@@ -1,3 +1,9 @@
+## 2026-12-03 — v0.9.51-research.4 Geniş strateji turnuvası
+
+- 120 ayrı strateji, yön, eşik ve süre kombinasyonu karşılaştırılır; iki maliyet senaryosu korunur.
+- Spot ve short sonuçları ayrı seçilir; final doğrulama yalnız seçilen adayda yapılır.
+- Araştırma sanal kasaya emir göndermez; mevcut geçmiş korunur.
+
 ## 2026-12-02 — v0.9.51-research.3 Günlük masraflı strateji araştırması
 
 - Dört strateji ve üç işlem süresi günlük olarak aynı kronolojik veriyle karşılaştırılır.
