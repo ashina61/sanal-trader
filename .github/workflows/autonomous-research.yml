@@ -1,0 +1,60 @@
+name: Autonomous Research (No Orders)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 5 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'backend/autonomous_research.py'
+      - '.github/workflows/autonomous-research.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test research gates
+        run: python -m unittest discover -s backend/tests -p test_autonomous_research.py -v
+      - name: Evaluate closed market history without orders
+        run: |
+          python -m backend.autonomous_research > report.tmp
+          mv report.tmp autonomous-research.json
+      - name: Summarize the result
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path("autonomous-research.json")
+          lines = ["## Sanal Trader: research only", ""]
+          if not path.exists():
+              lines.append("No valid report. Check data and workflow logs; do not infer returns.")
+          else:
+              data = json.loads(path.read_text())
+              lines.append(f"{data['bars']} aligned 15-minute bars; {data['selectionCandidates']} qualified candidates.")
+              winner = data["selected"]
+              if winner:
+                  last = winner["finalHoldout"]
+                  lines.append(f"Selected: {winner['lane']}, {winner['horizonBars']} bars. Stress-cost holdout: {last['samples']} observations across {last['activeUtcDays']} days; mean net {last['meanNetPct']}%. Research gate: {winner['researchPassed']}.")
+              else:
+                  lines.append("No strategy qualified; the untouched holdout was not used for selection.")
+              lines += ["", *data["limitations"]]
+          lines.append("No wallet changes, no policy promotion, no orders.")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: autonomous-research
+          path: autonomous-research.json
+          if-no-files-found: error
+          retention-days: 14
