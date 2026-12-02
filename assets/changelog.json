@@ -1,7 +1,17 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "releases": [
+    {
+      "version": "0.9.51-research.3",
+      "date": "2026-12-02",
+      "title": "Günlük masraflı strateji araştırması",
+      "details": [
+        "Dört strateji ve üç işlem süresi günlük olarak aynı kronolojik veriyle karşılaştırılır.",
+        "Final değerlendirmesinde yüksek maliyet senaryosu ve farklı günlerden örnek şartı uygulanır.",
+        "Araştırma otomatik emir üretmez; sanal kasa ve işlem geçmişi değiştirilmez."
+      ]
+    },
     {
       "version": "0.9.51-research.2",
       "date": "2026-12-02",

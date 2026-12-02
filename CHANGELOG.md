@@ -1,3 +1,9 @@
+## 2026-12-02 — v0.9.51-research.3 Günlük masraflı strateji araştırması
+
+- Dört strateji ve üç işlem süresi günlük olarak aynı kronolojik veriyle karşılaştırılır.
+- Final değerlendirmesinde yüksek maliyet senaryosu ve farklı günlerden örnek şartı uygulanır.
+- Araştırma otomatik emir üretmez; sanal kasa ve işlem geçmişi değiştirilmez.
+
 ## 2026-12-02 — v0.9.51-research.2 Global fırsat keşfi
 
 - Solana, Base ve Ethereum için DEX keşif ve likidite/hacim taraması eklendi.
