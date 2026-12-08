@@ -1,3 +1,9 @@
+## 2026-12-08 — v0.9.51-research.5 Piyasa rejimine göre portföy araştırması
+
+- 360 rejim, strateji ve süre kombinasyonu bağımsız 650 TL varsayımsal portföylerle karşılaştırılır.
+- Kronolojik geliştirme, seçim ve final doğrulama; komisyon stresi, pozisyon sınırı ve düşüş ölçümü uygulanır.
+- Ana sanal kasa, işlem geçmişi ve emir motoru değişmez; araştırma sonucu otomatik emir izni değildir.
+
 ## 2026-12-03 — v0.9.51-research.4 Geniş strateji turnuvası
 
 - 120 ayrı strateji, yön, eşik ve süre kombinasyonu karşılaştırılır; iki maliyet senaryosu korunur.

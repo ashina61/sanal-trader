@@ -1,7 +1,17 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-08",
   "releases": [
+    {
+      "version": "0.9.51-research.5",
+      "date": "2026-12-08",
+      "title": "Piyasa rejimine göre portföy araştırması",
+      "details": [
+        "360 rejim, strateji ve süre kombinasyonu bağımsız 650 TL varsayımsal portföylerle karşılaştırılır.",
+        "Kronolojik geliştirme, seçim ve final doğrulama; komisyon stresi, pozisyon sınırı ve düşüş ölçümü uygulanır.",
+        "Ana sanal kasa, işlem geçmişi ve emir motoru değişmez; araştırma sonucu otomatik emir izni değildir."
+      ]
+    },
     {
       "version": "0.9.51-research.4",
       "date": "2026-12-03",
