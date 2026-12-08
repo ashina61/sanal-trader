@@ -144,4 +144,8 @@ if __name__ == "__main__":
     import json
     symbols=("BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","ADAUSDT","LINKUSDT")
     now = dt.datetime.now(dt.timezone.utc)
-    print(json.dumps(tournament({s:dict(fetch_klines(s, now=now)) for s in symbols}),indent=2,allow_nan=False))
+    from backend.regime_portfolio_lab import portfolio_tournament
+    data = {s:dict(fetch_klines(s, now=now)) for s in symbols}
+    report = tournament(data)
+    report["regimePortfolioLab"] = portfolio_tournament(data, signals, LANES, HORIZONS)
+    print(json.dumps(report,indent=2,allow_nan=False))
